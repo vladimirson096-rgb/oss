@@ -59,7 +59,7 @@ async function groq({ system, prompt }: AgentInput): Promise<AgentDecision> {
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
     body: JSON.stringify({
-      model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
       temperature: 0.3,
       max_completion_tokens: 800,
       response_format: { type: "json_object" },
