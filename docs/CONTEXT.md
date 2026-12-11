@@ -35,3 +35,11 @@
 - Этап 10: 27 юнит-тестов (Vitest), 20 e2e (Playwright, системный Chrome через CHROME_PATH), lint/typecheck/prettier/build чистые, CI в .github/workflows/ci.yml.
 - Найдено e2e: абсолютный sr-only в таблице расширял мобильную страницу; маска телефона ломалась при посимвольном вводе; кнопка удаления удаляла с первого клика (переиспользование узла button). Всё исправлено.
 - Не сделано без ключей: Neon-проект через neonctl, реальные Gemini/Groq, Telegram на домене, push в GitHub.
+
+## Обновление (живые сервисы)
+- Neon: проект `dentaplant` (id dry-snow-31196099, aws-eu-central-1, Postgres 18), БД `dentaplant`, миграции и сид применены. Строка подключения только в .env.local.
+- Порт 5432 из облака закрыт: scripts/db.mts ходит в Neon через HTTPS-драйвер (@neondatabase/serverless), к локальному Postgres через pg.
+- Не делать `. ./.env.local` в bash: в DATABASE_URL есть `&`.
+- Gemini 3.1 Flash Lite отвечает 503 (перегрузка), работает фолбэк на Groq gpt-oss-120b.
+- Telegram: бот @Osstem_Tashkent_bot, заявки уходят в чат 8013084 (проверено, telegram_sent=true). Webhook и Mini App ждут https-домен.
+- GitHub: репозиторий vladimirson096-rgb/oss, аккаунт к Claude не привязан, push не сделан.
