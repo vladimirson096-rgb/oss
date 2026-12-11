@@ -49,9 +49,7 @@ export async function loadKb(filter: KbFilter, q: string) {
   if (filter === "ai") conds.push(eq(schema.kbEntries.source, "ai"));
   if (filter === "faq") conds.push(eq(schema.kbEntries.showInFaq, true));
   if (q) {
-    conds.push(
-      or(ilike(schema.kbEntries.question, `%${q}%`), ilike(schema.kbEntries.answer, `%${q}%`))!,
-    );
+    conds.push(or(ilike(schema.kbEntries.question, `%${q}%`), ilike(schema.kbEntries.answer, `%${q}%`))!);
   }
   return db()
     .select()

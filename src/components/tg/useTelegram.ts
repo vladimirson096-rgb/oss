@@ -16,7 +16,10 @@ export type WebApp = {
   ready(): void;
   expand(): void;
   MainButton: MainButton;
-  HapticFeedback?: { notificationOccurred(t: "success" | "error" | "warning"): void; selectionChanged(): void };
+  HapticFeedback?: {
+    notificationOccurred(t: "success" | "error" | "warning"): void;
+    selectionChanged(): void;
+  };
 };
 
 declare global {

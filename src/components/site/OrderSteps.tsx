@@ -13,7 +13,10 @@ export function OrderSteps({ steps }: { steps: SiteContent["steps"] }) {
           {steps.map((s, i) => (
             <li key={i} className="relative grid grid-cols-[56px_1fr] gap-5 pb-10 last:pb-0">
               {i < steps.length - 1 && (
-                <span className="bg-titanium-light absolute top-12 bottom-1 left-[23px] w-[2px]" aria-hidden />
+                <span
+                  className="bg-titanium-light absolute top-12 bottom-1 left-[23px] w-[2px]"
+                  aria-hidden
+                />
               )}
               <span
                 className="font-display text-ink border-titanium-light bg-paper relative flex h-12 w-12 items-center justify-center rounded-full border-2 text-lg font-semibold"

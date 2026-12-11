@@ -8,7 +8,10 @@ import type { SiteContent } from "@/lib/types";
 
 export function ContentForm({ c }: { c: SiteContent }) {
   const [state, action] = useActionState(saveContent, null);
-  const steps = [...c.steps, ...Array(Math.max(0, 4 - c.steps.length)).fill({ title: "", text: "" })].slice(0, 4);
+  const steps = [...c.steps, ...Array(Math.max(0, 4 - c.steps.length)).fill({ title: "", text: "" })].slice(
+    0,
+    4,
+  );
   return (
     <form action={action} className="grid max-w-[860px] gap-10">
       <fieldset className="grid gap-4">
@@ -27,7 +30,12 @@ export function ContentForm({ c }: { c: SiteContent }) {
       <fieldset className="grid gap-4 md:grid-cols-2">
         <legend className="t-h3 mb-2">Контакты</legend>
         <Field label="Телефон">
-          <input className={`${inputCls} tabular`} name="phone" defaultValue={formatUzPhone(c.phone)} required />
+          <input
+            className={`${inputCls} tabular`}
+            name="phone"
+            defaultValue={formatUzPhone(c.phone)}
+            required
+          />
         </Field>
         <Field label="Telegram, без @">
           <input className={inputCls} name="telegram" defaultValue={c.telegram} required />

@@ -56,7 +56,11 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
         </a>
       </header>
 
-      <div role="tablist" aria-label="Разделы" className="bg-paper-deep mx-4 grid grid-cols-3 rounded-[12px] p-1">
+      <div
+        role="tablist"
+        aria-label="Разделы"
+        className="bg-paper-deep mx-4 grid grid-cols-3 rounded-[12px] p-1"
+      >
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -91,7 +95,9 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
               <div className="px-4 pt-4 pb-24">
                 {groups.map(({ c, items }) => (
                   <section key={c} className="mb-6">
-                    <h2 className="font-display mb-2 text-[15px] font-medium opacity-70">{CATEGORY_LABEL[c]}</h2>
+                    <h2 className="font-display mb-2 text-[15px] font-medium opacity-70">
+                      {CATEGORY_LABEL[c]}
+                    </h2>
                     <ul className="bg-paper-deep divide-ink/10 divide-y overflow-hidden rounded-[14px]">
                       {items.map((p) => (
                         <li key={p.id}>
@@ -102,13 +108,21 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
                             className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
                           >
                             {p.diameterMm != null && (
-                              <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: diameterColor(p.diameterMm) }} aria-hidden />
+                              <span
+                                className="h-3 w-3 shrink-0 rounded-full"
+                                style={{ background: diameterColor(p.diameterMm) }}
+                                aria-hidden
+                              />
                             )}
                             <span className="min-w-0 flex-1">
                               <span className="block truncate font-medium">{p.name}</span>
-                              <span className="block text-xs opacity-60">{p.inStock ? "В наличии" : "Под заказ"}</span>
+                              <span className="block text-xs opacity-60">
+                                {p.inStock ? "В наличии" : "Под заказ"}
+                              </span>
                             </span>
-                            <span className="tabular shrink-0 text-[15px] font-semibold">{formatUzs(p.priceUzs)}</span>
+                            <span className="tabular shrink-0 text-[15px] font-semibold">
+                              {formatUzs(p.priceUzs)}
+                            </span>
                           </button>
                           <Collapse open={openId === p.id}>
                             <div className="px-4 pb-4 text-sm">
@@ -149,9 +163,7 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
 
             {tab === "lead" && (
               <div className="px-4 pt-5 pb-10">
-                <p className="mb-5 text-sm opacity-70">
-                  Менеджер перезвонит в рабочее время и пришлёт счёт.
-                </p>
+                <p className="mb-5 text-sm opacity-70">Менеджер перезвонит в рабочее время и пришлёт счёт.</p>
                 <LeadForm
                   tone="telegram"
                   products={products.map((p) => ({ slug: p.slug, name: p.name }))}

@@ -1,4 +1,12 @@
-export function PageHead({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) {
+export function PageHead({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text?: string;
+  children?: React.ReactNode;
+}) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>

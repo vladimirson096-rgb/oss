@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/unbounded";
 import "@fontsource-variable/onest";
 import "./globals.css";
+import { HydrationMarker } from "@/components/HydrationMarker";
 
 export const metadata: Metadata = {
   title: {
@@ -19,7 +20,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className="h-full antialiased" data-scroll-behavior="smooth">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <HydrationMarker />
+      </body>
     </html>
   );
 }

@@ -60,10 +60,16 @@
 - [x] Маршрут `/tg`, тема Telegram, MainButton
 - [x] Каталог, ассистент, заявка внутри Mini App
 - [x] Проверка `initData`
-- [ ] Инструкция по настройке бота в README
+- [x] Инструкция по настройке бота в README
 
 ## Этап 10. Качество
-- [ ] Vitest юнит-тесты
-- [ ] Playwright e2e
-- [ ] ESLint, Prettier, `tsc`, `next build`
-- [ ] Проверка в браузере через Playwright (скриншоты)
+- [x] Vitest юнит-тесты
+- [x] Playwright e2e
+- [x] ESLint, Prettier, `tsc`, `next build`
+- [x] Проверка в браузере через Playwright (скриншоты)
+
+## Осталось сделать с ключами пользователя
+- [ ] Проект Neon через `neonctl` и перенос миграций (нужен NEON_API_KEY и доступ к *.neon.tech)
+- [ ] Проверка Gemini 3.1 Flash Lite и Groq на реальных ключах
+- [ ] `npm run telegram:setup` на боевом домене, проверка заявки в чат
+- [ ] Push в GitHub после подключения аккаунта

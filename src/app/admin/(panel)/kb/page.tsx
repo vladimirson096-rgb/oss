@@ -49,7 +49,9 @@ async function KbList({ searchParams }: { searchParams: PageProps<"/admin/kb">["
         </nav>
         <form className="flex gap-2" role="search">
           <input type="hidden" name="filter" value={filter} />
-          <label htmlFor="kb-q" className="sr-only">Поиск</label>
+          <label htmlFor="kb-q" className="sr-only">
+            Поиск
+          </label>
           <input
             id="kb-q"
             name="q"

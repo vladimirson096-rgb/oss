@@ -51,15 +51,17 @@ export function AssistantWidget() {
                 aria-label="Свернуть ассистента"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
-                  <path d="M5 8 L10 13 L15 8" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+                  <path
+                    d="M5 8 L10 13 L15 8"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
             </header>
-            <AssistantChat
-              autoFocus
-              pendingQuestion={pending}
-              onPendingConsumed={() => setPending(null)}
-            />
+            <AssistantChat autoFocus pendingQuestion={pending} onPendingConsumed={() => setPending(null)} />
           </motion.section>
         )}
       </AnimatePresence>
@@ -87,7 +89,10 @@ export function AssistantWidget() {
                   fill="var(--color-ink)"
                 />
               </svg>
-              <span className="bg-ok ring-ink absolute top-0 right-0 h-2.5 w-2.5 rounded-full ring-2" aria-hidden />
+              <span
+                className="bg-ok ring-ink absolute top-0 right-0 h-2.5 w-2.5 rounded-full ring-2"
+                aria-hidden
+              />
             </span>
             <span className="sr-only md:not-sr-only md:text-[15px] md:font-medium">Спросить ассистента</span>
           </motion.button>

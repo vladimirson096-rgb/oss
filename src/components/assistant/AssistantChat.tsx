@@ -89,9 +89,11 @@ export function AssistantChat({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId, message: q, channel, initData }),
       });
-      const data = (await res.json().catch(() => null)) as
-        | { answer?: string; source?: AssistantSource; error?: string }
-        | null;
+      const data = (await res.json().catch(() => null)) as {
+        answer?: string;
+        source?: AssistantSource;
+        error?: string;
+      } | null;
       if (!res.ok || !data?.answer) throw new Error(data?.error ?? "Ассистент не ответил.");
       setMessages((m) => [...m, { id: uid(), role: "assistant", text: data.answer!, source: data.source }]);
     } catch (e) {
@@ -219,7 +221,14 @@ export function AssistantChat({
           aria-label="Отправить вопрос"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
-            <path d="M4 10 H15 M10 5 L15 10 L10 15" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M4 10 H15 M10 5 L15 10 L10 15"
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
       </form>

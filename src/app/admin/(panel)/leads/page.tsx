@@ -18,7 +18,10 @@ type Status = (typeof STATUSES)[number]["value"];
 export default function LeadsPage({ searchParams }: PageProps<"/admin/leads">) {
   return (
     <>
-      <PageHead title="Заявки" text="Заявки с сайта и из Telegram Mini App. Каждая новая заявка дублируется в бота." />
+      <PageHead
+        title="Заявки"
+        text="Заявки с сайта и из Telegram Mini App. Каждая новая заявка дублируется в бота."
+      />
       <Suspense fallback={<Loading />}>
         <Leads searchParams={searchParams} />
       </Suspense>
@@ -53,7 +56,9 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin/leads">
               <div>
                 <p className="flex flex-wrap items-center gap-3">
                   <span className="font-medium">{lead.name}</span>
-                  <a href={telHref(lead.phone)} className="tabular text-cobalt">{formatUzPhone(lead.phone)}</a>
+                  <a href={telHref(lead.phone)} className="tabular text-cobalt">
+                    {formatUzPhone(lead.phone)}
+                  </a>
                   <Badge tone={lead.channel === "telegram" ? "cobalt" : "muted"}>
                     {lead.channel === "telegram" ? "Mini App" : "Сайт"}
                   </Badge>
@@ -69,7 +74,9 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin/leads">
               <div className="flex items-center gap-4">
                 <form action={setLeadStatus} className="flex items-center gap-2">
                   <input type="hidden" name="id" value={lead.id} />
-                  <label className="sr-only" htmlFor={`st-${lead.id}`}>Статус</label>
+                  <label className="sr-only" htmlFor={`st-${lead.id}`}>
+                    Статус
+                  </label>
                   <select
                     id={`st-${lead.id}`}
                     name="status"
@@ -80,7 +87,9 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin/leads">
                     <option value="in_progress">В работе</option>
                     <option value="closed">Закрыта</option>
                   </select>
-                  <button type="submit" className="text-cobalt text-sm font-medium">Сохранить</button>
+                  <button type="submit" className="text-cobalt text-sm font-medium">
+                    Сохранить
+                  </button>
                 </form>
                 <DeleteButton action={deleteLead} id={lead.id} />
               </div>

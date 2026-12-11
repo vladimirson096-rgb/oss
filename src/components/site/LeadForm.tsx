@@ -18,7 +18,14 @@ type Props = {
   onSent?: () => void;
 };
 
-export function LeadForm({ products, initData, channel = "web", tone = "light", initialProduct = "", onSent }: Props) {
+export function LeadForm({
+  products,
+  initData,
+  channel = "web",
+  tone = "light",
+  initialProduct = "",
+  onSent,
+}: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [product, setProduct] = useState(initialProduct);
@@ -139,7 +146,12 @@ export function LeadForm({ products, initData, channel = "web", tone = "light", 
           </label>
           <label className="grid gap-1.5">
             <span className="text-sm opacity-75">Товар</span>
-            <select className={field} name="product" value={product} onChange={(e) => setProduct(e.target.value)}>
+            <select
+              className={field}
+              name="product"
+              value={product}
+              onChange={(e) => setProduct(e.target.value)}
+            >
               <option value="">Не выбран</option>
               {products.map((p) => (
                 <option key={p.slug} value={p.slug}>

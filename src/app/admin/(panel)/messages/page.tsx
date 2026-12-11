@@ -26,7 +26,9 @@ async function Messages({ searchParams }: { searchParams: PageProps<"/admin/mess
   return (
     <>
       <form className="mb-6 flex max-w-[520px] gap-2" role="search">
-        <label htmlFor="msg-q" className="sr-only">Поиск по сообщениям</label>
+        <label htmlFor="msg-q" className="sr-only">
+          Поиск по сообщениям
+        </label>
         <input
           id="msg-q"
           name="q"
@@ -38,14 +40,13 @@ async function Messages({ searchParams }: { searchParams: PageProps<"/admin/mess
       </form>
       <p className="text-ink-soft mb-3 text-sm">Всего: {total}</p>
       {rows.length === 0 ? (
-        <p className="text-ink-soft">{q ? "Ничего не нашлось. Измените запрос." : "Пользователи ещё не писали ассистенту."}</p>
+        <p className="text-ink-soft">
+          {q ? "Ничего не нашлось. Измените запрос." : "Пользователи ещё не писали ассистенту."}
+        </p>
       ) : (
         <ul className="divide-ink/10 border-ink/10 divide-y border-y" data-testid="messages-list">
           {rows.map((m) => (
-            <MessageRow
-              key={m.id}
-              m={{ ...m, createdAt: m.createdAt.toISOString() }}
-            />
+            <MessageRow key={m.id} m={{ ...m, createdAt: m.createdAt.toISOString() }} />
           ))}
         </ul>
       )}

@@ -5,8 +5,7 @@
  */
 export const IMPLANT_TRAVEL = 250;
 
-const BODY =
-  "M -32 0 L 32 0 L 31 12 L 27 150 Q 25 172 12 182 L -12 182 Q -25 172 -27 150 L -31 12 Z";
+const BODY = "M -32 0 L 32 0 L 31 12 L 27 150 Q 25 172 12 182 L -12 182 Q -25 172 -27 150 L -31 12 Z";
 
 function Threads() {
   const lines = [];
@@ -57,15 +56,8 @@ function Trabeculae() {
 
 export function ImplantScene() {
   return (
-    <svg
-      viewBox="0 0 420 680"
-      className="h-full w-full"
-      role="img"
-      aria-labelledby="implant-scene-title"
-    >
-      <title id="implant-scene-title">
-        Дентальный имплант диаметром 4 мм вкручивается в челюстную кость
-      </title>
+    <svg viewBox="0 0 420 680" className="h-full w-full" role="img" aria-labelledby="implant-scene-title">
+      <title id="implant-scene-title">Дентальный имплант диаметром 4 мм вкручивается в челюстную кость</title>
       <defs>
         <linearGradient id="ti-body" x1="0" x2="1">
           <stop offset="0" stopColor="#6f7c85" />
@@ -100,40 +92,44 @@ export function ImplantScene() {
 
       {/* Gum */}
       <g clipPath="url(#bone-clip)">
-      <path
-        d="M 0 372 C 60 352 120 368 160 378 C 190 384 230 384 260 378 C 300 368 360 352 420 372 L 420 404 L 0 404 Z"
-        fill="var(--color-gum)"
-      />
+        <path
+          d="M 0 372 C 60 352 120 368 160 378 C 190 384 230 384 260 378 C 300 368 360 352 420 372 L 420 404 L 0 404 Z"
+          fill="var(--color-gum)"
+        />
       </g>
 
       {/* Implant: platform at y = 400 when translateY = 0 */}
       <g transform={`translate(210 ${400 - IMPLANT_TRAVEL})`}>
-      <g id="implant">
-        <g clipPath="url(#implant-clip)">
-          <path d={BODY} fill="url(#ti-body)" />
-          <g id="threads">
-            <Threads />
+        <g id="implant">
+          <g clipPath="url(#implant-clip)">
+            <path d={BODY} fill="url(#ti-body)" />
+            <g id="threads">
+              <Threads />
+            </g>
+            <rect x="-34" y="-2" width="68" height="14" fill="#c3ccd2" />
           </g>
-          <rect x="-34" y="-2" width="68" height="14" fill="#c3ccd2" />
+          {/* Abutment */}
+          <path
+            d="M -30 0 L -26 -14 L -18 -78 Q -17 -84 -11 -84 L 11 -84 Q 17 -84 18 -78 L 26 -14 L 30 0 Z"
+            fill="url(#ti-gold)"
+          />
+          <rect x="-26" y="-18" width="52" height="5" rx="2" fill="#7a5a10" opacity="0.35" />
         </g>
-        {/* Abutment */}
-        <path
-          d="M -30 0 L -26 -14 L -18 -78 Q -17 -84 -11 -84 L 11 -84 Q 17 -84 18 -78 L 26 -14 L 30 0 Z"
-          fill="url(#ti-gold)"
-        />
-        <rect x="-26" y="-18" width="52" height="5" rx="2" fill="#7a5a10" opacity="0.35" />
-      </g>
       </g>
 
       {/* Callouts, visible when seated */}
       <g id="callouts" opacity="0" fontFamily="var(--font-sans)" fontSize="15" fill="var(--color-ink)">
         <line x1="246" y1="490" x2="330" y2="490" stroke="var(--color-ink)" strokeWidth="1" />
         <rect x="330" y="476" width="72" height="28" rx="14" fill="var(--color-gold)" />
-        <text x="366" y="495" textAnchor="middle" fontWeight="600">Ø 4.0</text>
+        <text x="366" y="495" textAnchor="middle" fontWeight="600">
+          Ø 4.0
+        </text>
         <line x1="150" y1="400" x2="150" y2="582" stroke="var(--color-ink)" strokeWidth="1" />
         <line x1="142" y1="400" x2="158" y2="400" stroke="var(--color-ink)" strokeWidth="1" />
         <line x1="142" y1="582" x2="158" y2="582" stroke="var(--color-ink)" strokeWidth="1" />
-        <text x="136" y="496" textAnchor="end">10 мм</text>
+        <text x="136" y="496" textAnchor="end">
+          10 мм
+        </text>
       </g>
     </svg>
   );

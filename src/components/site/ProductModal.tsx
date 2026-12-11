@@ -57,7 +57,12 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
               aria-label="Закрыть карточку товара"
             >
               <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
-                <path d="M5 5 L17 17 M17 5 L5 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path
+                  d="M5 5 L17 17 M17 5 L5 17"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               </svg>
             </button>
 
@@ -71,7 +76,10 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
               )}
               {CATEGORY_LABEL[product.category]}
             </p>
-            <h3 id="product-title" className="t-h2 mt-2 pr-8 break-words hyphens-auto text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)]">
+            <h3
+              id="product-title"
+              className="t-h2 mt-2 pr-8 break-words hyphens-auto text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)]"
+            >
               {product.name}
             </h3>
             <p className="text-ink-soft mt-4 max-w-[58ch]">{product.description}</p>

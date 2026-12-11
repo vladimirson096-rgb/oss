@@ -4,7 +4,13 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { saveKbEntry } from "../../actions";
 import { Collapse, Field, Notice, SubmitButton, inputCls } from "@/components/admin/ui";
 
-export type KbValues = { id?: number; question: string; answer: string; status: "verified" | "unverified"; showInFaq: boolean };
+export type KbValues = {
+  id?: number;
+  question: string;
+  answer: string;
+  status: "verified" | "unverified";
+  showInFaq: boolean;
+};
 
 export function KbForm({ initial, onDone }: { initial?: KbValues; onDone?: () => void }) {
   const [state, action] = useActionState(saveKbEntry, null);
@@ -32,7 +38,11 @@ export function KbForm({ initial, onDone }: { initial?: KbValues; onDone?: () =>
         </label>
         <label className="flex items-center gap-2">
           <span className="text-ink-soft">Статус</span>
-          <select name="status" defaultValue={initial?.status ?? "verified"} className="border-ink/20 rounded-full border bg-white px-3 py-1">
+          <select
+            name="status"
+            defaultValue={initial?.status ?? "verified"}
+            className="border-ink/20 rounded-full border bg-white px-3 py-1"
+          >
             <option value="verified">Проверен</option>
             <option value="unverified">Ждёт проверки</option>
           </select>

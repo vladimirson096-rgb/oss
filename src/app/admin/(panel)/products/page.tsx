@@ -6,7 +6,10 @@ import { ProductsManager } from "./ProductsManager";
 export default function ProductsPage() {
   return (
     <>
-      <PageHead title="Товары" text="Цены указываются в сумах целым числом. Изменения сразу появляются в каталоге на сайте." />
+      <PageHead
+        title="Товары"
+        text="Цены указываются в сумах целым числом. Изменения сразу появляются в каталоге на сайте."
+      />
       <Suspense fallback={<Loading />}>
         <Products />
       </Suspense>

@@ -15,7 +15,7 @@ type Provider = "gemini" | "groq" | "mock";
 
 const TIMEOUT_MS = 15_000;
 
-function parseDecision(raw: string): AgentDecision {
+export function parseDecision(raw: string): AgentDecision {
   const text = raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
   const j = JSON.parse(text) as { match_id?: unknown; answer?: unknown; store?: unknown };
   const matchId = typeof j.match_id === "number" && Number.isInteger(j.match_id) ? j.match_id : null;
@@ -81,7 +81,11 @@ async function groq({ system, prompt }: AgentInput): Promise<AgentDecision> {
 async function mock({ prompt }: AgentInput): Promise<AgentDecision> {
   const q = /ВОПРОС:\s*(.+)/.exec(prompt)?.[1]?.trim() ?? "";
   if (/^(привет|здравствуйте|салом|hi|hello)(?=$|[\s,.!?])/iu.test(q)) {
-    return { matchId: null, answer: "Здравствуйте! Спросите о товарах, ценах, доставке или гарантии.", store: false };
+    return {
+      matchId: null,
+      answer: "Здравствуйте! Спросите о товарах, ценах, доставке или гарантии.",
+      store: false,
+    };
   }
   const m = /\[id=(\d+) score=(0\.[3-9]\d*|1(?:\.0+)?)\]/.exec(prompt);
   if (m) return { matchId: Number(m[1]), answer: null, store: true };

@@ -14,7 +14,11 @@ export function KbRow({ e }: { e: Entry }) {
     <li className="py-5" data-testid={`kb-${e.id}`}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={e.source === "ai" ? "cobalt" : "muted"}>{e.source === "ai" ? "AI" : "Менеджер"}</Badge>
-        {e.status === "unverified" ? <Badge tone="gold">Ждёт проверки</Badge> : <Badge tone="ok">Проверен</Badge>}
+        {e.status === "unverified" ? (
+          <Badge tone="gold">Ждёт проверки</Badge>
+        ) : (
+          <Badge tone="ok">Проверен</Badge>
+        )}
         {e.showInFaq && <Badge tone="muted">FAQ</Badge>}
         <span className="tabular text-titanium text-xs">ответов: {e.hits}</span>
       </div>
@@ -30,7 +34,11 @@ export function KbRow({ e }: { e: Entry }) {
         </div>
       </Collapse>
       <div className="mt-3 flex items-center gap-5">
-        <button type="button" onClick={() => setEditing((v) => !v)} className="text-cobalt text-sm font-medium">
+        <button
+          type="button"
+          onClick={() => setEditing((v) => !v)}
+          className="text-cobalt text-sm font-medium"
+        >
           {editing ? "Отмена" : "Изменить"}
         </button>
         {e.status === "unverified" && !editing && (

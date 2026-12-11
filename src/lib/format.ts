@@ -7,21 +7,51 @@ export function formatUzs(amount: number): string {
   return `${amount < 0 ? "-" : ""}${grouped}${NBSP}сум`;
 }
 
+/** Mobile operators plus regional landline codes (71 Tashkent, 66 Samarkand, ...). */
 export const UZ_OPERATOR_CODES = [
-  "20", "33", "50", "55", "77", "88", "90", "91", "93", "94", "95", "97", "98", "99",
+  "20",
+  "33",
+  "50",
+  "55",
+  "77",
+  "88",
+  "90",
+  "91",
+  "93",
+  "94",
+  "95",
+  "97",
+  "98",
+  "99",
+  "61",
+  "62",
+  "65",
+  "66",
+  "67",
+  "69",
+  "71",
+  "72",
+  "73",
+  "74",
+  "75",
+  "76",
+  "79",
 ] as const;
 
 /** Keeps the 9 national digits: "+998 (90) 123-45-67" -> "901234567". */
 export function nationalDigits(input: string): string {
   let d = input.replace(/\D/g, "");
-  if (d.startsWith("998") && d.length > 9) d = d.slice(3);
+  // "+998 (9" from the mask, or a pasted "998901234567".
+  if (input.trim().startsWith("+998") || (d.startsWith("998") && d.length > 9)) d = d.slice(3);
   return d.slice(0, 9);
 }
 
 /** Returns "998901234567" or null when the number is not a valid Uzbek mobile/landline. */
 export function normalizeUzPhone(input: string): string | null {
-  const d = nationalDigits(input);
-  if (d.length !== 9) return null;
+  const raw = input.replace(/\D/g, "");
+  // Exactly 9 national digits, or 998 + 9 digits. Anything else is a foreign or broken number.
+  if (!(raw.length === 9 || (raw.length === 12 && raw.startsWith("998")))) return null;
+  const d = raw.slice(-9);
   if (!(UZ_OPERATOR_CODES as readonly string[]).includes(d.slice(0, 2))) return null;
   return `998${d}`;
 }

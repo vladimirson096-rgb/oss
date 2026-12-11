@@ -26,7 +26,13 @@ export function Field({
   );
 }
 
-export function SubmitButton({ children, pendingText = "Сохраняем…" }: { children: React.ReactNode; pendingText?: string }) {
+export function SubmitButton({
+  children,
+  pendingText = "Сохраняем…",
+}: {
+  children: React.ReactNode;
+  pendingText?: string;
+}) {
   const { pending } = useFormStatus();
   return (
     <button
@@ -86,12 +92,18 @@ export function DeleteButton({
   return (
     <form action={action}>
       <input type="hidden" name="id" value={id} />
+      {/* Distinct keys: reusing one <button> node would flip type to "submit" during the arming click and submit at once. */}
       {armed ? (
-        <button type="submit" className="text-danger text-sm font-semibold">
+        <button key="confirm" type="submit" className="text-danger text-sm font-semibold">
           Точно удалить?
         </button>
       ) : (
-        <button type="button" onClick={() => setArmed(true)} className="text-ink-soft hover:text-danger text-sm">
+        <button
+          key="arm"
+          type="button"
+          onClick={() => setArmed(true)}
+          className="text-ink-soft hover:text-danger text-sm"
+        >
           {label}
         </button>
       )}
@@ -99,7 +111,13 @@ export function DeleteButton({
   );
 }
 
-export function Badge({ tone, children }: { tone: "gold" | "cobalt" | "ok" | "muted" | "danger"; children: React.ReactNode }) {
+export function Badge({
+  tone,
+  children,
+}: {
+  tone: "gold" | "cobalt" | "ok" | "muted" | "danger";
+  children: React.ReactNode;
+}) {
   const map = {
     gold: "bg-gold/20 text-gold-deep",
     cobalt: "bg-cobalt/12 text-cobalt-deep",
@@ -107,7 +125,13 @@ export function Badge({ tone, children }: { tone: "gold" | "cobalt" | "ok" | "mu
     muted: "bg-ink/8 text-ink-soft",
     danger: "bg-danger/12 text-danger",
   } as const;
-  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${map[tone]}`}>{children}</span>;
+  return (
+    <span
+      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${map[tone]}`}
+    >
+      {children}
+    </span>
+  );
 }
 
 export function Collapse({ open, children }: { open: boolean; children: React.ReactNode }) {

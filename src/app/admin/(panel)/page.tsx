@@ -20,8 +20,18 @@ export default function DashboardPage() {
 async function Dashboard() {
   const d = await loadDashboard();
   const tiles = [
-    { href: "/admin/leads", value: d.leadsNew, label: "новых заявок", tone: d.leadsNew ? "text-gold-deep" : "" },
-    { href: "/admin/kb?filter=unverified", value: d.kbUnverified, label: "ответов AI ждут проверки", tone: d.kbUnverified ? "text-cobalt" : "" },
+    {
+      href: "/admin/leads",
+      value: d.leadsNew,
+      label: "новых заявок",
+      tone: d.leadsNew ? "text-gold-deep" : "",
+    },
+    {
+      href: "/admin/kb?filter=unverified",
+      value: d.kbUnverified,
+      label: "ответов AI ждут проверки",
+      tone: d.kbUnverified ? "text-cobalt" : "",
+    },
     { href: "/admin/messages", value: d.messagesToday, label: "вопросов ассистенту за сутки", tone: "" },
     { href: "/admin/kb", value: d.kbTotal, label: "записей в базе знаний", tone: "" },
   ];
@@ -29,7 +39,10 @@ async function Dashboard() {
     <div className="grid gap-10">
       <ul className="border-ink/10 grid grid-cols-2 border-y md:grid-cols-4">
         {tiles.map((t) => (
-          <li key={t.href} className="border-ink/10 border-b md:border-r md:border-b-0 md:last:border-r-0 [&:nth-child(odd)]:border-r">
+          <li
+            key={t.href}
+            className="border-ink/10 border-b md:border-r md:border-b-0 md:last:border-r-0 [&:nth-child(odd)]:border-r"
+          >
             <Link href={t.href} className="hover:bg-paper-deep/60 block px-4 py-6 transition-colors">
               <span className={`tabular font-display block text-4xl font-semibold ${t.tone}`}>{t.value}</span>
               <span className="text-ink-soft mt-1 block text-sm">{t.label}</span>
@@ -41,7 +54,9 @@ async function Dashboard() {
       <section>
         <h2 className="t-h3">Последние заявки</h2>
         {d.recentLeads.length === 0 ? (
-          <p className="text-ink-soft mt-3">Заявок пока нет. Они появятся здесь и в Telegram, как только кто-то заполнит форму.</p>
+          <p className="text-ink-soft mt-3">
+            Заявок пока нет. Они появятся здесь и в Telegram, как только кто-то заполнит форму.
+          </p>
         ) : (
           <ul className="divide-ink/10 mt-4 divide-y">
             {d.recentLeads.map((l) => (

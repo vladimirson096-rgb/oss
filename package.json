@@ -14,7 +14,9 @@
     "db:seed": "tsx scripts/db.mts seed",
     "db:setup": "tsx scripts/db.mts setup",
     "db:reset": "tsx scripts/db.mts reset",
-    "telegram:setup": "tsx scripts/telegram-setup.mts"
+    "telegram:setup": "tsx scripts/telegram-setup.mts",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.2",

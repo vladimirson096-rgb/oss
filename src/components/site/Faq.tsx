@@ -50,7 +50,12 @@ export function Faq({ items }: { items: FaqItem[] }) {
                       className="text-gold shrink-0"
                       aria-hidden
                     >
-                      <path d="M10 3 V17 M3 10 H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      <path
+                        d="M10 3 V17 M3 10 H17"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
                     </motion.svg>
                   </button>
                 </h3>

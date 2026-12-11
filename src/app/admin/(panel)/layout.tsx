@@ -13,7 +13,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           Dentaplant<span className="text-gold"> admin</span>
         </Link>
         <AdminNav />
-        <div className="mt-auto hidden flex-col gap-2 px-4 text-sm md:flex">
+        <div className="flex gap-5 px-4 text-sm md:mt-auto md:flex-col md:gap-2">
           <Link href="/" className="text-titanium-light hover:text-paper">
             Открыть сайт
           </Link>

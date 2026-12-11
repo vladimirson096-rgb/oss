@@ -11,7 +11,11 @@ function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
   useEffect(() => {
     if (state?.ok) onDone();
   }, [state, onDone]);
-  const specs = p ? Object.entries(p.specs).map(([k, v]) => `${k}: ${v}`).join("\n") : "";
+  const specs = p
+    ? Object.entries(p.specs)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join("\n")
+    : "";
   return (
     <form action={action} className="grid gap-4 py-4 md:grid-cols-2">
       {p && <input type="hidden" name="id" value={p.id} />}
@@ -24,15 +28,28 @@ function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
       <Field label="Категория">
         <select className={inputCls} name="category" defaultValue={p?.category ?? "implant"}>
           {Object.entries(CATEGORY_LABEL).map(([v, l]) => (
-            <option key={v} value={v}>{l}</option>
+            <option key={v} value={v}>
+              {l}
+            </option>
           ))}
         </select>
       </Field>
       <Field label="Цена, сум">
-        <input className={`${inputCls} tabular`} name="priceUzs" inputMode="numeric" defaultValue={p?.priceUzs} required />
+        <input
+          className={`${inputCls} tabular`}
+          name="priceUzs"
+          inputMode="numeric"
+          defaultValue={p?.priceUzs}
+          required
+        />
       </Field>
       <Field label="Диаметр импланта, мм" hint="Только для имплантов, задаёт цвет метки">
-        <input className={inputCls} name="diameterMm" inputMode="decimal" defaultValue={p?.diameterMm ?? ""} />
+        <input
+          className={inputCls}
+          name="diameterMm"
+          inputMode="decimal"
+          defaultValue={p?.diameterMm ?? ""}
+        />
       </Field>
       <Field label="Порядок в списке">
         <input className={inputCls} name="sort" type="number" defaultValue={p?.sort ?? 0} />
@@ -55,7 +72,9 @@ function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
       </div>
       <div className="flex items-center gap-4 md:col-span-2">
         <SubmitButton>{p ? "Сохранить" : "Добавить товар"}</SubmitButton>
-        <button type="button" className="text-ink-soft text-sm" onClick={onDone}>Отмена</button>
+        <button type="button" className="text-ink-soft text-sm" onClick={onDone}>
+          Отмена
+        </button>
         <Notice state={state} />
       </div>
     </form>
@@ -86,7 +105,11 @@ export function ProductsManager({ products }: { products: Product[] }) {
             <div className="grid items-center gap-3 md:grid-cols-[1fr_160px_auto]">
               <div className="flex items-center gap-3">
                 {p.diameterMm != null && (
-                  <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: diameterColor(p.diameterMm) }} aria-hidden />
+                  <span
+                    className="h-3 w-3 shrink-0 rounded-full"
+                    style={{ background: diameterColor(p.diameterMm) }}
+                    aria-hidden
+                  />
                 )}
                 <span className="font-medium">{p.name}</span>
                 <Badge tone="muted">{CATEGORY_LABEL[p.category]}</Badge>
@@ -94,7 +117,11 @@ export function ProductsManager({ products }: { products: Product[] }) {
               </div>
               <span className="tabular font-semibold md:text-right">{formatUzs(p.priceUzs)}</span>
               <div className="flex items-center gap-5 md:justify-end">
-                <button type="button" onClick={() => setEditing(editing === p.id ? null : p.id)} className="text-cobalt text-sm font-medium">
+                <button
+                  type="button"
+                  onClick={() => setEditing(editing === p.id ? null : p.id)}
+                  className="text-cobalt text-sm font-medium"
+                >
                   {editing === p.id ? "Свернуть" : "Изменить"}
                 </button>
                 <DeleteButton action={deleteProduct} id={p.id} />

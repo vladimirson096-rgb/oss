@@ -25,7 +25,9 @@ async function migrate() {
     "CREATE TABLE IF NOT EXISTS _migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())",
   );
   const dir = join(process.cwd(), "db", "migrations");
-  const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
   const { rows } = await client.query<{ name: string }>("SELECT name FROM _migrations");
   const done = new Set(rows.map((r) => r.name));
   for (const f of files) {
@@ -54,7 +56,18 @@ async function seed() {
     await client.query(
       `INSERT INTO products (slug, category, name, brand, description, specs, price_uzs, diameter_mm, in_stock, sort)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (slug) DO NOTHING`,
-      [p.slug, p.category, p.name, p.brand, p.description, JSON.stringify(p.specs), p.priceUzs, p.diameterMm, p.inStock, p.sort],
+      [
+        p.slug,
+        p.category,
+        p.name,
+        p.brand,
+        p.description,
+        JSON.stringify(p.specs),
+        p.priceUzs,
+        p.diameterMm,
+        p.inStock,
+        p.sort,
+      ],
     );
   }
   const { rows } = await client.query<{ n: string }>("SELECT count(*)::text AS n FROM kb_entries");

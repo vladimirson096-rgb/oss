@@ -91,16 +91,28 @@ export function Catalog({ products }: { products: Product[] }) {
 
 function ImplantTable({ items, onOpen }: { items: Product[]; onOpen: (p: Product) => void }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <thead>
           <tr className="text-ink-soft border-ink/15 border-b text-sm">
-            <th scope="col" className="py-3 pr-4 font-normal">Диаметр</th>
-            <th scope="col" className="py-3 pr-4 font-normal">Модель</th>
-            <th scope="col" className="py-3 pr-4 font-normal">Длины</th>
-            <th scope="col" className="py-3 pr-4 font-normal">Наличие</th>
-            <th scope="col" className="py-3 pr-4 text-right font-normal">Цена за шт.</th>
-            <th scope="col" className="py-3"><span className="sr-only">Действие</span></th>
+            <th scope="col" className="py-3 pr-4 font-normal">
+              Диаметр
+            </th>
+            <th scope="col" className="py-3 pr-4 font-normal">
+              Модель
+            </th>
+            <th scope="col" className="py-3 pr-4 font-normal">
+              Длины
+            </th>
+            <th scope="col" className="py-3 pr-4 font-normal">
+              Наличие
+            </th>
+            <th scope="col" className="py-3 pr-4 text-right font-normal">
+              Цена за шт.
+            </th>
+            <th scope="col" className="py-3">
+              <span className="sr-only">Действие</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -124,7 +136,9 @@ function ImplantTable({ items, onOpen }: { items: Product[]; onOpen: (p: Product
                 <span className="font-display text-[17px]">{p.name}</span>
               </td>
               <td className="tabular text-ink-soft py-5 pr-4">{p.specs["Длины"]}</td>
-              <td className="py-5 pr-4"><Stock inStock={p.inStock} /></td>
+              <td className="py-5 pr-4">
+                <Stock inStock={p.inStock} />
+              </td>
               <td className="tabular py-5 pr-4 text-right text-lg font-semibold whitespace-nowrap">
                 {formatUzs(p.priceUzs)}
               </td>
@@ -165,10 +179,10 @@ function ProductRows({ items, onOpen }: { items: Product[]; onOpen: (p: Product)
             />
             <span>
               <span className="font-display block text-[19px] leading-snug">{p.name}</span>
-              <span className="text-ink-soft mt-1 block max-w-[60ch] text-[15px]">
-                {p.description}
+              <span className="text-ink-soft mt-1 block max-w-[60ch] text-[15px]">{p.description}</span>
+              <span className="mt-2 block">
+                <Stock inStock={p.inStock} />
               </span>
-              <span className="mt-2 block"><Stock inStock={p.inStock} /></span>
             </span>
             <span className="tabular col-start-2 text-xl font-semibold whitespace-nowrap md:col-start-3 md:text-right">
               {formatUzs(p.priceUzs)}

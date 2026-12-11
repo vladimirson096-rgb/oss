@@ -47,7 +47,9 @@ ${catalog}`;
 
 export function buildPrompt(question: string, candidates: KbCandidate[]): string {
   const kb = candidates.length
-    ? candidates.map((c) => `[id=${c.id} score=${c.score.toFixed(2)}] В: ${c.question}\nО: ${c.answer}`).join("\n\n")
+    ? candidates
+        .map((c) => `[id=${c.id} score=${c.score.toFixed(2)}] В: ${c.question}\nО: ${c.answer}`)
+        .join("\n\n")
     : "нет похожих записей";
   return `База знаний, ближайшие записи:\n${kb}\n\nВОПРОС: ${question}`;
 }

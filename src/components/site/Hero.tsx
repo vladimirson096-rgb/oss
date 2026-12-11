@@ -88,12 +88,7 @@ export function Hero({ title, lead, note }: Props) {
   );
 
   return (
-    <section
-      ref={root}
-      id="top"
-      className="relative overflow-hidden"
-      aria-labelledby="hero-title"
-    >
+    <section ref={root} id="top" className="relative overflow-hidden" aria-labelledby="hero-title">
       <div className="mx-auto grid min-h-[100svh] max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-20 pb-8 md:pt-24 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:px-8">
         <div className="max-w-[640px]">
           <h1 id="hero-title" data-intro className="t-display text-ink text-balance">
@@ -151,9 +146,7 @@ export function Hero({ title, lead, note }: Props) {
               <span className="text-ink-soft text-xs">торк установки</span>
             </figcaption>
           </figure>
-          <p className="text-ink-soft absolute bottom-2 left-0 text-xs md:text-sm">
-            {note}
-          </p>
+          <p className="text-ink-soft absolute bottom-2 left-0 text-xs md:text-sm">{note}</p>
         </div>
       </div>
     </section>

@@ -40,7 +40,10 @@ const contentSchema = z.object({
   heroLead: z.string().trim().min(10, "Подзаголовок слишком короткий.").max(400),
   heroNote: z.string().trim().max(120),
   phone: z.string().refine((v) => normalizeUzPhone(v) !== null, "Телефон в формате +998 (71) 200-50-50."),
-  telegram: z.string().trim().regex(/^[A-Za-z0-9_]{4,32}$/, "Telegram без @, латиница, цифры и _."),
+  telegram: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_]{4,32}$/, "Telegram без @, латиница, цифры и _."),
   email: z.email("Неверный email."),
   address: z.string().trim().min(5).max(200),
   hours: z.string().trim().min(3).max(80),
@@ -71,7 +74,10 @@ export async function saveContent(_: ActionState, form: FormData): Promise<Actio
 
 const productSchema = z.object({
   id: z.coerce.number().int().optional(),
-  slug: z.string().trim().regex(/^[a-z0-9-]{3,60}$/, "Slug: латиница в нижнем регистре, цифры и дефис."),
+  slug: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9-]{3,60}$/, "Slug: латиница в нижнем регистре, цифры и дефис."),
   category: z.enum(["implant", "instrument", "equipment"]),
   name: z.string().trim().min(2, "Укажите название.").max(120),
   brand: z.string().trim().max(60).default(""),
@@ -161,7 +167,9 @@ export async function saveKbEntry(_: ActionState, form: FormData): Promise<Actio
       .set({ ...values, updatedAt: new Date() })
       .where(eq(schema.kbEntries.id, id));
   } else {
-    await db().insert(schema.kbEntries).values({ ...values, source: "admin" });
+    await db()
+      .insert(schema.kbEntries)
+      .values({ ...values, source: "admin" });
   }
   updateTag(TAGS.faq);
   return ok(id ? "Запись обновлена." : "Запись добавлена в базу знаний.");

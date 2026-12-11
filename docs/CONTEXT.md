@@ -29,3 +29,9 @@
 - Drizzle: src/lib/db/client.ts выбирает neon-http для *.neon.tech, иначе node-postgres.
 - Скриншоты: node .shot.mjs URL out.png W H scroll "click=sel;wait=ms;scrollto=sel" (Chrome /usr/bin/google-chrome; playwright install заблокирован).
 - `refresh()` из next/cache для обновления маршрута после action без кеш-тегов.
+
+## Обновление (этапы 1-10 готовы)
+- Этапы 7-9: ассистент (src/lib/assistant), /api/leads + Telegram, webhook, Mini App /tg.
+- Этап 10: 27 юнит-тестов (Vitest), 20 e2e (Playwright, системный Chrome через CHROME_PATH), lint/typecheck/prettier/build чистые, CI в .github/workflows/ci.yml.
+- Найдено e2e: абсолютный sr-only в таблице расширял мобильную страницу; маска телефона ломалась при посимвольном вводе; кнопка удаления удаляла с первого клика (переиспользование узла button). Всё исправлено.
+- Не сделано без ключей: Neon-проект через neonctl, реальные Gemini/Groq, Telegram на домене, push в GitHub.

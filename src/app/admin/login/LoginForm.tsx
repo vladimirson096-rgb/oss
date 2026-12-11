@@ -9,7 +9,14 @@ export function LoginForm() {
   return (
     <form action={action} className="mt-6 grid gap-4">
       <Field label="Пароль">
-        <input className={inputCls} type="password" name="password" autoComplete="current-password" required autoFocus />
+        <input
+          className={inputCls}
+          type="password"
+          name="password"
+          autoComplete="current-password"
+          required
+          autoFocus
+        />
       </Field>
       <Notice state={state} />
       <div>

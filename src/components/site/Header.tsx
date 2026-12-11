@@ -44,10 +44,7 @@ export function Header({ phone }: { phone: string }) {
             ))}
           </ul>
         </nav>
-        <a
-          href={telHref(phone)}
-          className="tabular text-ink hidden font-medium whitespace-nowrap lg:block"
-        >
+        <a href={telHref(phone)} className="tabular text-ink hidden font-medium whitespace-nowrap lg:block">
           {formatUzPhone(phone)}
         </a>
         <button
@@ -91,11 +88,7 @@ export function Header({ phone }: { phone: string }) {
             <ul className="flex flex-col px-5 py-3">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <a
-                    className="font-display block py-3 text-lg"
-                    href={n.href}
-                    onClick={() => setOpen(false)}
-                  >
+                  <a className="font-display block py-3 text-lg" href={n.href} onClick={() => setOpen(false)}>
                     {n.label}
                   </a>
                 </li>
