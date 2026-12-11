@@ -90,3 +90,13 @@ body {
   font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.55;
 }
+
+/* Telegram Mini App: Telegram sets --tg-theme-* on <html>; fall back to the site palette. */
+.tg-root {
+  background: var(--tg-theme-bg-color, var(--color-paper));
+  color: var(--tg-theme-text-color, var(--color-ink));
+  --color-paper: var(--tg-theme-bg-color, #eef2f4);
+  --color-paper-deep: var(--tg-theme-secondary-bg-color, #e1e8ec);
+  --color-ink: var(--tg-theme-text-color, #102a3a);
+  --color-ink-soft: var(--tg-theme-hint-color, #3c5566);
+}

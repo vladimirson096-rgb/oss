@@ -13,7 +13,8 @@
     "db:migrate": "tsx scripts/db.mts migrate",
     "db:seed": "tsx scripts/db.mts seed",
     "db:setup": "tsx scripts/db.mts setup",
-    "db:reset": "tsx scripts/db.mts reset"
+    "db:reset": "tsx scripts/db.mts reset",
+    "telegram:setup": "tsx scripts/telegram-setup.mts"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.2",

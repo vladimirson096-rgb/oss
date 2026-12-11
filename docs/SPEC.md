@@ -27,7 +27,7 @@ GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.1-flash-lite
 GROQ_API_KEY=
 GROQ_MODEL=openai/gpt-oss-20b
-KB_MATCH_THRESHOLD=0.45  # порог похожести для ответа из базы
+KB_MATCH_THRESHOLD=0.6   # порог прямого ответа из базы без LLM
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_ADMIN_CHAT_ID=
 TELEGRAM_WEBHOOK_SECRET=
@@ -74,7 +74,7 @@ NEXT_PUBLIC_SITE_URL=
 ```
 site_content  key text PK, value jsonb, updated_at
 products      id serial, slug unique, category enum(implant|instrument|equipment),
-              name, brand, description, specs jsonb, price_uzs bigint,
+              name, brand, description, specs json (порядок ключей сохраняется), price_uzs bigint,
               diameter_mm numeric null, in_stock bool, sort int, created_at, updated_at
 kb_entries    id serial, question text, answer text,
               source enum(admin|ai), status enum(verified|unverified),
@@ -92,9 +92,9 @@ leads         id serial, name, phone, message, product_id null, channel enum(web
 `POST /api/assistant` принимает `{ sessionId, message }`, ответ JSON `{ answer, source }`.
 
 1. Валидация: длина 2..500 символов. Лимит 20 запросов в минуту на IP (in-memory).
-2. Поиск в `kb_entries`: `score = greatest(ts_rank(search, plainto_tsquery('russian', q)), similarity(question, q))`. Берём лучший результат.
-3. `score >= KB_MATCH_THRESHOLD`: ответ из базы, `hits + 1`, `source = kb`.
-4. Иначе агент: системная инструкция, сводка каталога (название, категория, цена в сумах, наличие), 5 ближайших записей базы как справка. Ответ сохраняется в `kb_entries` (`source = ai`, `status = unverified`).
+2. Поиск в `kb_entries`, 5 кандидатов. `score = max(similarity(question, q), доля лексем запроса, найденных в вопросе записи)`. Лексемы даёт русский стеммер PostgreSQL.
+3. `score >= KB_MATCH_THRESHOLD` (0.6): ответ из базы без вызова LLM, `hits + 1`, `source = kb`.
+4. Иначе агент получает кандидатов, каталог и контакты и возвращает JSON `{match_id, answer, store}`. Если `match_id` указывает на запись базы, пользователь получает ответ менеджера из базы (`source = kb`). Иначе ответ агента сохраняется в `kb_entries` (`source = ai`, `status = unverified`), если `store = true`. Приветствия и вопросы не по теме не сохраняются.
 5. Ошибка обоих провайдеров: `source = fallback`, текст с телефоном менеджера. В базу знаний не пишется.
 6. Каждый обмен пишется в `chat_messages`.
 

@@ -14,12 +14,14 @@ type Props = {
   initData?: string;
   channel?: "web" | "telegram";
   tone?: "light" | "telegram";
+  initialProduct?: string;
+  onSent?: () => void;
 };
 
-export function LeadForm({ products, initData, channel = "web", tone = "light" }: Props) {
+export function LeadForm({ products, initData, channel = "web", tone = "light", initialProduct = "", onSent }: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [product, setProduct] = useState("");
+  const [product, setProduct] = useState(initialProduct);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -53,6 +55,7 @@ export function LeadForm({ products, initData, channel = "web", tone = "light" }
         throw new Error(data?.error ?? "Сервер не принял заявку.");
       }
       setStatus("sent");
+      onSent?.();
     } catch (err) {
       setStatus("error");
       setError(
