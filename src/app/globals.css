@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #eef2f4;
+  --color-paper-deep: #e1e8ec;
+  --color-ink: #102a3a;
+  --color-ink-soft: #3c5566;
+  --color-titanium: #7d8b95;
+  --color-titanium-light: #b7c1c8;
+  --color-gold: #c99a2e;
+  --color-gold-deep: #9c7416;
+  --color-violet: #6a4c9c;
+  --color-cobalt: #2c6fb7;
+  --color-cobalt-deep: #1f4e86;
+  --color-bone: #d9d2c3;
+  --color-gum: #c98f8c;
+  --color-danger: #b4372f;
+  --color-ok: #2f7d5b;
+
+  --font-display: "Unbounded Variable", "Arial Black", sans-serif;
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 0;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Type scale: 1.25 ratio on a 17px base */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.t-lead {
+  font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
 }
