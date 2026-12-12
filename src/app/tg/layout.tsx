@@ -8,7 +8,7 @@ export default function TgLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Script src="https://telegram.org/js/telegram-web-app.js" strategy="afterInteractive" />
-      <div className="tg-root min-h-svh">{children}</div>
+      <div className="tg-root min-h-screen">{children}</div>
     </>
   );
 }

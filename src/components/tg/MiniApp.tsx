@@ -48,10 +48,14 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
   }, [webApp, tab, goLead]);
 
   return (
-    <div className="mx-auto flex h-svh max-w-[560px] flex-col">
+    <div
+      className="mx-auto flex max-w-[560px] flex-col"
+      // Telegram sets --tg-viewport-stable-height; 100vh covers old WebViews that lack svh.
+      style={{ height: "var(--tg-viewport-stable-height, 100vh)" }}
+    >
       <header className="flex items-center justify-between px-4 pt-4 pb-3">
         <Logo />
-        <a href={telHref(phone)} className="tabular text-sm opacity-70">
+        <a href={telHref(phone)} className="tabular text-xs whitespace-nowrap opacity-70">
           {formatUzPhone(phone)}
         </a>
       </header>
@@ -81,11 +85,11 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
         ))}
       </div>
 
-      <div className="relative min-h-0 flex-1">
+      <div className="min-h-0 flex-1 overflow-y-auto" data-testid="tg-panel">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={tab}
-            className="absolute inset-0 overflow-y-auto"
+            className={tab === "assistant" ? "h-full" : undefined}
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -12 }}
