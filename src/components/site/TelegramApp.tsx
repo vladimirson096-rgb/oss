@@ -43,7 +43,18 @@ export async function TelegramApp({ username }: { username: string }) {
             <TelegramIcon className="h-5 w-5" />
             Открыть в Telegram
           </a>
-          <p className="mt-4 text-sm text-white/75">Каталог откроется прямо в Telegram, бот @{username}.</p>
+          <p className="mt-4 max-w-[52ch] text-sm text-white/80">
+            Каталог откроется в приложении Telegram, бот @{username}. Нет Telegram на этом компьютере?
+            Наведите камеру телефона на QR-код или{" "}
+            <a
+              href="/tg"
+              data-testid="telegram-web-fallback"
+              className="font-semibold text-white underline underline-offset-4"
+            >
+              откройте каталог в браузере
+            </a>
+            .
+          </p>
         </div>
         <figure className="hidden justify-self-end md:block">
           <div

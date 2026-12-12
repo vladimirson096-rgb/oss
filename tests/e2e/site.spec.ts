@@ -68,6 +68,7 @@ test.describe("public site", () => {
     const link = page.getByTestId("telegram-app-link");
     await expect(link).toHaveAttribute("href", "https://t.me/Osstem_Tashkent_bot?startapp=site");
     await expect(page.getByRole("img", { name: /QR-код для открытия бота/ })).toBeVisible();
+    await expect(page.getByTestId("telegram-web-fallback")).toHaveAttribute("href", "/tg");
     await expect(page.getByRole("banner").getByRole("link", { name: "Mini App" })).toHaveAttribute(
       "href",
       "https://t.me/Osstem_Tashkent_bot?startapp=header",
