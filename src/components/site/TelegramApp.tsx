@@ -43,9 +43,7 @@ export async function TelegramApp({ username }: { username: string }) {
             <TelegramIcon className="h-5 w-5" />
             Открыть в Telegram
           </a>
-          <p className="mt-4 text-sm text-white/75">
-            Откроется бот @{username}. Нажмите «Старт», затем кнопку «Каталог».
-          </p>
+          <p className="mt-4 text-sm text-white/75">Каталог откроется прямо в Telegram, бот @{username}.</p>
         </div>
         <figure className="hidden justify-self-end md:block">
           <div

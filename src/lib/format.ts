@@ -78,7 +78,10 @@ export function telHref(phone: string): string {
   return n ? `tel:+${n}` : "#";
 }
 
-/** Link that opens the bot; /start replies with the Mini App button. */
+/**
+ * Opens the bot's main Mini App directly (enabled in @BotFather → Configure Mini App).
+ * The payload arrives in initData as start_param and tells where the visitor came from.
+ */
 export function telegramBotLink(username: string, payload = "site"): string {
-  return `https://t.me/${username.replace(/^@/, "")}?start=${encodeURIComponent(payload)}`;
+  return `https://t.me/${username.replace(/^@/, "")}?startapp=${encodeURIComponent(payload)}`;
 }
