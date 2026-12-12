@@ -21,6 +21,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/pt-sans": "^5.3.1",
     "@google/genai": "^3.9.0",
     "@gsap/react": "^2.1.2",
     "@neondatabase/serverless": "^1.2.2",

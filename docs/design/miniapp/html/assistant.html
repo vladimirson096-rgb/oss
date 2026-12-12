@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIАссистент</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-accent-foreground: var(--accent-foreground);
+        --color-destructive: var(--destructive);
+        --color-destructive-foreground: var(--destructive-foreground);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-popover: var(--popover);
+        --color-popover-foreground: var(--popover-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --color-chart-1: var(--chart-1);
+        --color-chart-2: var(--chart-2);
+        --color-chart-3: var(--chart-3);
+        --color-chart-4: var(--chart-4);
+        --color-chart-5: var(--chart-5);
+
+        --font-sans: var(--font-sans);
+        --font-heading: var(--font-heading, var(--font-sans));
+        --font-serif: var(--font-serif);
+        --font-mono: var(--font-mono);
+      }
+
+      @theme {
+        --radius-xs: calc(var(--radius) - 8px);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) + 4px);
+        --radius-2xl: calc(var(--radius) + 8px);
+        --radius-3xl: calc(var(--radius) + 16px);
+        --radius-4xl: calc(var(--radius) + 24px);
+      }
+
+      * {
+        corner-shape: var(--shape, round);
+      }
+
+      .rounded-full,
+      .rounded-none,
+      .rounded-t-full,
+      .rounded-t-none,
+      .rounded-r-full,
+      .rounded-r-none,
+      .rounded-b-full,
+      .rounded-b-none,
+      .rounded-l-full,
+      .rounded-l-none,
+      .rounded-s-full,
+      .rounded-s-none,
+      .rounded-e-full,
+      .rounded-e-none,
+      .rounded-tl-full,
+      .rounded-tl-none,
+      .rounded-tr-full,
+      .rounded-tr-none,
+      .rounded-bl-full,
+      .rounded-bl-none,
+      .rounded-br-full,
+      .rounded-br-none,
+      .rounded-ss-full,
+      .rounded-ss-none,
+      .rounded-se-full,
+      .rounded-se-none,
+      .rounded-es-full,
+      .rounded-es-none,
+      .rounded-ee-full,
+      .rounded-ee-none {
+        corner-shape: round;
+      }
+
+      @utility rounded-* {
+        border-radius: calc(--value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1));
+      }
+      @utility rounded-t-* {
+        border-top-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-top-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-r-* {
+        border-top-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-bottom-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-b-* {
+        border-bottom-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-bottom-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-l-* {
+        border-top-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-bottom-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-tl-* {
+        border-top-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-tr-* {
+        border-top-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-bl-* {
+        border-bottom-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-br-* {
+        border-bottom-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-s-* {
+        border-start-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-end-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-e-* {
+        border-start-end-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-end-end-radius: calc(--value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1));
+      }
+      @utility rounded-ss-* {
+        border-start-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-se-* {
+        border-start-end-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-es-* {
+        border-end-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-ee-* {
+        border-end-end-radius: calc(--value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1));
+      }
+
+      @layer base {
+        * {
+          --color-background: var(--background);
+          --color-foreground: var(--foreground);
+          --color-primary: var(--primary);
+          --color-primary-foreground: var(--primary-foreground);
+          --color-secondary: var(--secondary);
+          --color-secondary-foreground: var(--secondary-foreground);
+          --color-muted: var(--muted);
+          --color-muted-foreground: var(--muted-foreground);
+          --color-accent: var(--accent);
+          --color-accent-foreground: var(--accent-foreground);
+          --color-destructive: var(--destructive);
+          --color-destructive-foreground: var(--destructive-foreground);
+          --color-card: var(--card);
+          --color-card-foreground: var(--card-foreground);
+          --color-popover: var(--popover);
+          --color-popover-foreground: var(--popover-foreground);
+          --color-border: var(--border);
+          --color-input: var(--input);
+          --color-ring: var(--ring);
+          --color-chart-1: var(--chart-1);
+          --color-chart-2: var(--chart-2);
+          --color-chart-3: var(--chart-3);
+          --color-chart-4: var(--chart-4);
+          --color-chart-5: var(--chart-5);
+          --radius-xs: calc(var(--radius) - 8px);
+          --radius-sm: calc(var(--radius) - 4px);
+          --radius-md: calc(var(--radius) - 2px);
+          --radius-lg: var(--radius);
+          --radius-xl: calc(var(--radius) + 4px);
+          --radius-2xl: calc(var(--radius) + 8px);
+          --radius-3xl: calc(var(--radius) + 16px);
+          --radius-4xl: calc(var(--radius) + 24px);
+          --font-body: var(--font-sans);
+          @apply border-border outline-ring/50;
+        }
+        body {
+          @apply bg-background text-foreground font-sans;
+        }
+      }
+
+      :root {
+        --shape: squircle;
+        --shape-multiplier: 1;
+
+        --background: #eef0f3;
+        --foreground: #0e1116;
+        --primary: #e3051b;
+        --primary-foreground: #ffffff;
+        --secondary: #eef0f3;
+        --secondary-foreground: #0e1116;
+        --muted: #eef0f3;
+        --muted-foreground: #5b6470;
+        --accent: #eef0f3;
+        --accent-foreground: #0e1116;
+        --destructive: oklch(0.1908 0.002 106.5859);
+        --destructive-foreground: oklch(1 0 0);
+        --card: #ffffff;
+        --card-foreground: #0e1116;
+        --popover: #ffffff;
+        --popover-foreground: #0e1116;
+        --border: #dde1e7;
+        --input: #ffffff;
+        --ring: #0e1116;
+        --chart-1: #8b5cf6;
+        --chart-2: #d9a21b;
+        --chart-3: #2f6fe4;
+        --chart-4: #1b3a9e;
+        --chart-5: oklch(0.5608 0.1348 42.0584);
+
+        --font-sans: "PT Sans", sans-serif;
+        --font-heading: "Manrope", sans-serif;
+        --font-serif: "Playfair Display", serif;
+        --font-mono: "JetBrains Mono", monospace;
+
+        --radius: 0.9375rem;
+      }
+
+      @supports (corner-shape: squircle) {
+        :root {
+          --shape-multiplier: 2.5;
+        }
+      }
+
+      /* Prevent layout shift for icons without explicit dimensions */
+      iconify-icon:not([width]):not([height]) {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+      }
+
+      /* Hide scrollbars */
+      *,
+      *::before,
+      *::after {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <style>
+      /*! tailwindcss v4.1.18 | MIT License | https://tailwindcss.com */
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+      .page {
+        background: var(--color-background);
+        color: var(--color-foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wordmark {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--color-foreground);
+      }
+      .seg-track {
+        display: flex;
+        background: #e3e6eb;
+        border-radius: 9999px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .seg-item {
+        flex: 1 1 0;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--color-foreground);
+        background: transparent;
+      }
+      .seg-item[aria-selected="true"] {
+        background: var(--color-primary);
+        color: var(--color-primary-foreground);
+      }
+      .group {
+        background: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .group-title {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+        color: var(--color-foreground);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 12px 16px;
+        background: var(--color-card);
+      }
+      .row + .row {
+        border-top: 1px solid var(--color-border);
+      }
+      .row-title {
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--color-foreground);
+      }
+      .row-sub {
+        font-size: 13px;
+        color: var(--color-muted-foreground);
+      }
+      .collar {
+        position: relative;
+        width: 14px;
+        height: 14px;
+        border-radius: 9999px;
+        flex: 0 0 14px;
+        box-sizing: border-box;
+        box-shadow: inset 0 0 0 1px var(--collar-ring, transparent);
+        outline: 1px solid var(--collar-ring, transparent);
+        outline-offset: 2px;
+        background: var(--collar);
+      }
+      .collar-violet {
+        --collar: #8b5cf6;
+        --collar-ring: #8b5cf6;
+      }
+      .collar-gold {
+        --collar: #d9a21b;
+        --collar-ring: #d9a21b;
+      }
+      .collar-blue {
+        --collar: #2f6fe4;
+        --collar-ring: #2f6fe4;
+      }
+      .collar-deep {
+        --collar: #1b3a9e;
+        --collar-ring: #1b3a9e;
+      }
+      .stock {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--color-secondary-text, #5b6470);
+      }
+      .stock-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: var(--color-foreground);
+        flex: 0 0 7px;
+      }
+      .stock-ring {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        border: 1.5px solid var(--color-foreground);
+        box-sizing: border-box;
+        flex: 0 0 7px;
+      }
+      .price {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-foreground);
+        white-space: nowrap;
+      }
+      .price-unit {
+        font-family: var(--font-sans);
+        font-weight: 400;
+        font-size: 12px;
+        letter-spacing: 0;
+        color: var(--color-muted-foreground);
+        margin-left: 3px;
+      }
+      .bottom-bar {
+        background: var(--color-card);
+        border-top: 1px solid var(--color-border);
+        padding: 12px 16px;
+      }
+      .btn-primary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 48px;
+        border-radius: 15px;
+        background: var(--color-primary);
+        color: var(--color-primary-foreground);
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .bubble-user {
+        background: var(--color-foreground);
+        color: #ffffff;
+        border-radius: 15px 15px 4px 15px;
+      }
+      .bubble-ai {
+        background: var(--color-card);
+        color: var(--color-foreground);
+        border: 1px solid var(--color-border);
+        border-radius: 15px 15px 15px 4px;
+      }
+      .field {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        background: var(--color-input);
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        color: var(--color-foreground);
+        outline: none;
+      }
+      .field:focus {
+        border-color: var(--color-foreground);
+      }
+      .hairline {
+        height: 1px;
+        background: var(--color-border);
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="page min-h-screen flex flex-col pb-28">
+        <header class="flex items-center justify-between px-4 pt-3 pb-3">
+          <h1 class="font-heading text-[22px] font-extrabold tracking-[-0.02em] text-foreground">
+            AI-ассистент
+          </h1>
+          <span class="wordmark text-[14px] text-muted-foreground">OSSTEM</span>
+        </header>
+        <section class="px-4 pb-4">
+          <div class="group p-4">
+            <p class="text-[15px] text-foreground leading-relaxed">
+              Отвечаю на вопросы о каталоге, ценах, доставке и гарантии
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button
+                class="min-h-[40px] px-3 rounded-[14px] border border-border bg-card text-[13px] text-foreground text-left"
+              >
+                Какие длины есть у TS III SA Ø 4.0?</button
+              ><button
+                class="min-h-[40px] px-3 rounded-[14px] border border-border bg-card text-[13px] text-foreground text-left"
+              >
+                Есть ли Ø 4.5 на складе?</button
+              ><button
+                class="min-h-[40px] px-3 rounded-[14px] border border-border bg-card text-[13px] text-foreground text-left"
+              >
+                Как работает доставка в Ташкент?</button
+              ><button
+                class="min-h-[40px] px-3 rounded-[14px] border border-border bg-card text-[13px] text-foreground text-left"
+              >
+                Какая гарантия на импланты?
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="flex-1 px-4 flex flex-col gap-4">
+          <div class="flex justify-end">
+            <div class="bubble-user max-w-[80%] px-4 py-3 text-[15px] leading-snug">
+              Есть TS III SA Ø 4.0 на 11.5 мм?
+            </div>
+          </div>
+          <div class="flex flex-col items-start max-w-[86%]">
+            <div class="bubble-ai px-4 py-3 text-[15px] leading-relaxed">
+              Да, TS III SA Ø 4.0, длина 11.5 мм, есть на складе в Ташкенте. Цена
+              <span class="tnum">72 000 сум</span> за штуку.
+            </div>
+            <p class="text-[12px] text-muted-foreground mt-1.5 px-1 leading-snug">
+              Ответ сгенерирован AI. Цены и наличие подтвердит менеджер
+            </p>
+          </div>
+          <div class="flex justify-end">
+            <div class="bubble-user max-w-[80%] px-4 py-3 text-[15px] leading-snug">
+              Сколько стоит доставка?
+            </div>
+          </div>
+          <div class="flex flex-col items-start max-w-[86%]">
+            <div class="bubble-ai px-4 py-3 text-[15px] leading-relaxed">
+              Доставка из склада в Ташкенте обычно занимает 1–2 дня. Стоимость рассчитает менеджер по адресу
+              клиники.
+            </div>
+            <p class="text-[12px] text-muted-foreground mt-1.5 px-1 leading-snug">
+              Ответ сгенерирован AI. Цены и наличие подтвердит менеджер
+            </p>
+          </div>
+        </section>
+      </div>
+      <nav class="fixed bottom-0 inset-x-0 bottom-bar">
+        <form class="flex items-center gap-2">
+          <label for="ask" class="sr-only">Ваш вопрос</label
+          ><input id="ask" class="field flex-1" placeholder="Спросите о позиции или цене" /><button
+            type="submit"
+            class="w-12 h-12 shrink-0 rounded-[14px] bg-primary text-primary-foreground flex items-center justify-center"
+            aria-label="Отправить"
+          >
+            <iconify-icon icon="solar:plain-2-linear" width="20" height="20"></iconify-icon>
+          </button>
+        </form>
+      </nav>
+    </div>
+  </body>
+</html>

@@ -1,186 +1,142 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { AssistantChat } from "@/components/assistant/AssistantChat";
-import { Collapse } from "@/components/admin/ui";
-import { LeadForm } from "@/components/site/LeadForm";
-import { Logo } from "@/components/site/Logo";
-import { formatUzPhone, formatUzs, telHref } from "@/lib/format";
-import { CATEGORY_LABEL, diameterColor, type Product, type ProductCategory } from "@/lib/types";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { Product, ProductCategory } from "@/lib/types";
+import { AssistantScreen } from "./AssistantScreen";
+import { CatalogScreen } from "./CatalogScreen";
+import { LeadScreen } from "./LeadScreen";
+import { familyOf, lengthsOf } from "./model";
+import { ProductScreen } from "./ProductScreen";
 import { useTelegram } from "./useTelegram";
+import "./tg.css";
 
-type Tab = "catalog" | "assistant" | "lead";
-const TABS: { id: Tab; label: string }[] = [
-  { id: "catalog", label: "Каталог" },
-  { id: "assistant", label: "Ассистент" },
-  { id: "lead", label: "Заявка" },
-];
+type Screen =
+  | { name: "catalog" }
+  | { name: "product"; id: number }
+  | { name: "lead"; id: number | null; length: string | null }
+  | { name: "assistant" };
 
 export function MiniApp({ products, phone }: { products: Product[]; phone: string }) {
   const { webApp, initData, inTelegram } = useTelegram();
-  const [tab, setTab] = useState<Tab>("catalog");
-  const [openId, setOpenId] = useState<number | null>(null);
-  const [orderSlug, setOrderSlug] = useState("");
+  const reduce = useReducedMotion();
+  const [stack, setStack] = useState<Screen[]>([{ name: "catalog" }]);
+  const [tab, setTab] = useState<ProductCategory>("implant");
+  const [lengths, setLengths] = useState<Record<number, string>>({});
+  const screen = stack[stack.length - 1];
+  const depth = stack.length;
 
-  const groups = useMemo(() => {
-    const order: ProductCategory[] = ["implant", "instrument", "equipment"];
-    return order.map((c) => ({ c, items: products.filter((p) => p.category === c) }));
-  }, [products]);
+  const push = useCallback((s: Screen) => {
+    setStack((st) => [...st, s]);
+    window.scrollTo(0, 0);
+  }, []);
+  const back = useCallback(() => {
+    setStack((st) => (st.length > 1 ? st.slice(0, -1) : st));
+    window.scrollTo(0, 0);
+  }, []);
+  const home = useCallback(() => setStack([{ name: "catalog" }]), []);
 
-  const goLead = useCallback(() => {
-    webApp?.HapticFeedback?.selectionChanged();
-    setTab("lead");
+  // Telegram draws its own Back button in the header; our in-page arrow is only for browsers.
+  useEffect(() => {
+    const bb = webApp?.BackButton;
+    if (!bb) return;
+    if (depth > 1) bb.show();
+    else bb.hide();
+    bb.onClick(back);
+    return () => bb.offClick(back);
+  }, [webApp, depth, back]);
+
+  // The design has its own bottom bar, so Telegram's MainButton stays hidden.
+  useEffect(() => {
+    webApp?.MainButton?.hide();
   }, [webApp]);
 
-  // Telegram's native bottom button opens the order form from the catalog.
-  useEffect(() => {
-    const mb = webApp?.MainButton;
-    if (!mb) return;
-    if (tab === "catalog") {
-      mb.setText("Оставить заявку");
-      mb.show();
-      mb.onClick(goLead);
-    } else {
-      mb.hide();
+  const byId = (id: number | null) => products.find((p) => p.id === id) ?? null;
+  // telegram-web-app.js also loads in a normal browser, so only a real Telegram session hides our arrow.
+  const showBack = !inTelegram;
+  const lengthFor = (p: Product) => lengths[p.id] ?? lengthsOf(p)[0] ?? null;
+
+  let content: React.ReactNode = null;
+  if (screen.name === "catalog") {
+    content = (
+      <CatalogScreen
+        products={products}
+        phone={phone}
+        tab={tab}
+        onTab={(t) => {
+          webApp?.HapticFeedback?.selectionChanged();
+          setTab(t);
+        }}
+        onOpen={(p) => push({ name: "product", id: p.id })}
+        onLead={() => push({ name: "lead", id: null, length: null })}
+        onAssistant={() => push({ name: "assistant" })}
+      />
+    );
+  } else if (screen.name === "product") {
+    const p = byId(screen.id);
+    if (p) {
+      const family =
+        p.category === "implant"
+          ? products.filter((x) => x.category === "implant" && familyOf(x) === familyOf(p))
+          : [p];
+      content = (
+        <ProductScreen
+          product={p}
+          family={family.sort((a, b) => (a.diameterMm ?? 0) - (b.diameterMm ?? 0))}
+          length={lengthFor(p)}
+          onLength={(l) => {
+            webApp?.HapticFeedback?.selectionChanged();
+            setLengths((m) => ({ ...m, [p.id]: l }));
+          }}
+          onSwitch={(f) => {
+            webApp?.HapticFeedback?.selectionChanged();
+            setStack((st) => [...st.slice(0, -1), { name: "product", id: f.id }]);
+          }}
+          onBack={back}
+          onOrder={() =>
+            push({ name: "lead", id: p.id, length: lengthsOf(p).length > 1 ? lengthFor(p) : null })
+          }
+          showBack={showBack}
+        />
+      );
     }
-    return () => mb.offClick(goLead);
-  }, [webApp, tab, goLead]);
+  } else if (screen.name === "lead") {
+    const u = webApp?.initDataUnsafe?.user;
+    content = (
+      <LeadScreen
+        product={byId(screen.id)}
+        length={screen.length}
+        initData={initData}
+        inTelegram={inTelegram}
+        defaultName={[u?.first_name, u?.last_name].filter(Boolean).join(" ")}
+        showBack={showBack}
+        onBack={back}
+        onSent={() => webApp?.HapticFeedback?.notificationOccurred("success")}
+        onCatalog={home}
+      />
+    );
+  } else {
+    content = (
+      <AssistantScreen initData={initData} inTelegram={inTelegram} showBack={showBack} onBack={back} />
+    );
+  }
+
+  // Keyed by stack depth: switching the diameter re-renders the product in place instead of sliding.
+  const key = `${screen.name}-${depth}`;
 
   return (
-    <div
-      className="mx-auto flex max-w-[560px] flex-col"
-      // Telegram sets --tg-viewport-stable-height; 100vh covers old WebViews that lack svh.
-      style={{ height: "var(--tg-viewport-stable-height, 100vh)" }}
-    >
-      <header className="flex items-center justify-between px-4 pt-4 pb-3">
-        <Logo />
-        <a href={telHref(phone)} className="tabular text-xs whitespace-nowrap opacity-70">
-          {formatUzPhone(phone)}
-        </a>
-      </header>
-
-      <div
-        role="tablist"
-        aria-label="Разделы"
-        className="bg-paper-deep mx-4 grid grid-cols-3 rounded-[12px] p-1"
-      >
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
-            className="relative rounded-[9px] py-2 text-sm font-medium"
-          >
-            {tab === t.id && (
-              <motion.span
-                layoutId="tg-tab"
-                className="absolute inset-0 rounded-[9px] bg-[var(--tg-theme-bg-color,#fff)] shadow-sm"
-                transition={{ type: "spring", stiffness: 450, damping: 36 }}
-              />
-            )}
-            <span className="relative">{t.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="min-h-0 flex-1 overflow-y-auto" data-testid="tg-panel">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={tab}
-            className={tab === "assistant" ? "h-full" : undefined}
-            initial={{ opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -12 }}
-            transition={{ duration: 0.18 }}
-          >
-            {tab === "catalog" && (
-              <div className="px-4 pt-4 pb-24">
-                {groups.map(({ c, items }) => (
-                  <section key={c} className="mb-6">
-                    <h2 className="font-display mb-2 text-[15px] font-medium opacity-70">
-                      {CATEGORY_LABEL[c]}
-                    </h2>
-                    <ul className="bg-paper-deep divide-ink/10 divide-y overflow-hidden rounded-[14px]">
-                      {items.map((p) => (
-                        <li key={p.id}>
-                          <button
-                            type="button"
-                            aria-expanded={openId === p.id}
-                            onClick={() => setOpenId(openId === p.id ? null : p.id)}
-                            className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
-                          >
-                            {p.diameterMm != null && (
-                              <span
-                                className="h-3 w-3 shrink-0 rounded-full"
-                                style={{ background: diameterColor(p.diameterMm) }}
-                                aria-hidden
-                              />
-                            )}
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate font-medium">{p.name}</span>
-                              <span className="block text-xs opacity-60">
-                                {p.inStock ? "В наличии" : "Под заказ"}
-                              </span>
-                            </span>
-                            <span className="tabular shrink-0 text-[15px] font-semibold">
-                              {formatUzs(p.priceUzs)}
-                            </span>
-                          </button>
-                          <Collapse open={openId === p.id}>
-                            <div className="px-4 pb-4 text-sm">
-                              <p className="opacity-75">{p.description}</p>
-                              <dl className="mt-3 grid gap-1">
-                                {Object.entries(p.specs).map(([k, v]) => (
-                                  <div key={k} className="flex justify-between gap-4">
-                                    <dt className="opacity-60">{k}</dt>
-                                    <dd className="tabular text-right">{v}</dd>
-                                  </div>
-                                ))}
-                              </dl>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setOrderSlug(p.slug);
-                                  goLead();
-                                }}
-                                className="mt-4 h-10 w-full rounded-[10px] bg-[var(--tg-theme-button-color,#2c6fb7)] font-semibold text-[var(--tg-theme-button-text-color,#fff)]"
-                              >
-                                Заказать
-                              </button>
-                            </div>
-                          </Collapse>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-            )}
-
-            {tab === "assistant" && (
-              <div className="flex h-full flex-col">
-                <AssistantChat channel={inTelegram ? "telegram" : "web"} initData={initData} />
-              </div>
-            )}
-
-            {tab === "lead" && (
-              <div className="px-4 pt-5 pb-10">
-                <p className="mb-5 text-sm opacity-70">Менеджер перезвонит в рабочее время и пришлёт счёт.</p>
-                <LeadForm
-                  tone="telegram"
-                  products={products.map((p) => ({ slug: p.slug, name: p.name }))}
-                  initialProduct={orderSlug}
-                  channel={inTelegram ? "telegram" : "web"}
-                  initData={initData}
-                  onSent={() => webApp?.HapticFeedback?.notificationOccurred("success")}
-                />
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+    <div className="tg-app mx-auto max-w-[560px]">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.main
+          key={key}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, x: -16 }}
+          transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+        >
+          {content}
+        </motion.main>
+      </AnimatePresence>
     </div>
   );
 }

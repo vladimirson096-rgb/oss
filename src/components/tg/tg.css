@@ -1,0 +1,256 @@
+/*
+ * Telegram Mini App styles, ported from the Sleek design (docs/design/miniapp).
+ * Design tokens fall back to the Sleek theme; inside Telegram they follow the user's theme.
+ */
+.tg-app {
+  --tg-background: var(--tg-theme-secondary-bg-color, #eef0f3);
+  --tg-foreground: var(--tg-theme-text-color, #0e1116);
+  --tg-primary: #e3051b;
+  --tg-primary-foreground: #ffffff;
+  --tg-muted-foreground: var(--tg-theme-hint-color, #5b6470);
+  --tg-card: var(--tg-theme-bg-color, #ffffff);
+  --tg-border: var(--tg-theme-section-separator-color, #dde1e7);
+  --tg-seg-track: color-mix(in srgb, var(--tg-foreground) 8%, var(--tg-background));
+  --tg-font-sans: "PT Sans", system-ui, sans-serif;
+  --tg-font-heading: "Manrope Variable", "Manrope", system-ui, sans-serif;
+
+  background: var(--tg-background);
+  color: var(--tg-foreground);
+  font-family: var(--tg-font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: var(--tg-viewport-stable-height, 100vh);
+}
+
+.tg-app .tnum {
+  font-variant-numeric: tabular-nums;
+}
+.tg-app .heading {
+  font-family: var(--tg-font-heading);
+}
+.tg-app .muted {
+  color: var(--tg-muted-foreground);
+}
+.tg-app .wordmark {
+  font-family: var(--tg-font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--tg-foreground);
+}
+
+.tg-app .seg-track {
+  display: flex;
+  background: var(--tg-seg-track);
+  border-radius: 9999px;
+  padding: 3px;
+  gap: 2px;
+}
+.tg-app .seg-item {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tg-foreground);
+}
+.tg-app .seg-item[aria-selected="true"] {
+  color: var(--tg-primary-foreground);
+}
+.tg-app .seg-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--tg-primary);
+}
+
+.tg-app .group {
+  background: var(--tg-card);
+  border: 1px solid var(--tg-border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.tg-app .group-title {
+  font-family: var(--tg-font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.tg-app .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--tg-card);
+  width: 100%;
+  text-align: left;
+}
+.tg-app .row + .row {
+  border-top: 1px solid var(--tg-border);
+}
+.tg-app .row-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--tg-foreground);
+}
+.tg-app .row-sub {
+  font-size: 13px;
+  color: var(--tg-muted-foreground);
+}
+
+.tg-app .collar {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  flex: 0 0 14px;
+  background: var(--collar);
+  outline: 1px solid var(--collar);
+  outline-offset: 2px;
+}
+.tg-app .collar-ring {
+  width: 23px;
+  height: 23px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--collar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 23px;
+}
+.tg-app .collar-ring > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--collar);
+}
+
+.tg-app .stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tg-muted-foreground);
+}
+.tg-app .stock-dot,
+.tg-app .stock-ring {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex: 0 0 7px;
+}
+.tg-app .stock-dot {
+  background: var(--tg-foreground);
+}
+.tg-app .stock-ring {
+  border: 1.5px solid var(--tg-foreground);
+}
+
+.tg-app .price {
+  font-family: var(--tg-font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tg-foreground);
+  white-space: nowrap;
+}
+.tg-app .price-unit {
+  font-family: var(--tg-font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--tg-muted-foreground);
+  margin-left: 3px;
+}
+
+.tg-app .bottom-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--tg-card);
+  border-top: 1px solid var(--tg-border);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.tg-app .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 15px;
+  background: var(--tg-primary);
+  color: var(--tg-primary-foreground);
+  font-weight: 700;
+  font-size: 16px;
+}
+.tg-app .btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.tg-app .bubble-user {
+  background: var(--tg-foreground);
+  color: var(--tg-card);
+  border-radius: 15px 15px 4px 15px;
+}
+.tg-app .bubble-ai {
+  background: var(--tg-card);
+  color: var(--tg-foreground);
+  border: 1px solid var(--tg-border);
+  border-radius: 15px 15px 15px 4px;
+}
+.tg-app .chip {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--tg-border);
+  background: var(--tg-card);
+  font-size: 13px;
+  text-align: left;
+}
+
+.tg-app .field {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: var(--tg-card);
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  font-size: 16px;
+  color: var(--tg-foreground);
+  outline: none;
+}
+.tg-app .field:focus {
+  border-color: var(--tg-foreground);
+}
+.tg-app .field[aria-invalid="true"] {
+  border-color: var(--tg-primary);
+}
+
+.tg-app .opt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.tg-app .opt + .opt {
+  border-left: 1px solid var(--tg-border);
+}
+.tg-app .opt[aria-pressed="true"] {
+  background: var(--tg-foreground);
+  color: var(--tg-card);
+}
+.tg-app .opt-diameter[aria-pressed="true"] {
+  background: var(--tg-background);
+  color: var(--tg-foreground);
+}
+.tg-app .group > li + li {
+  border-top: 1px solid var(--tg-border);
+}
+body:has(.tg-app) {
+  background: var(--tg-theme-secondary-bg-color, #eef0f3);
+}

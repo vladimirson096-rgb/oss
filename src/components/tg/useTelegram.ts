@@ -10,8 +10,20 @@ type MainButton = {
   offClick(cb: () => void): void;
 };
 
+type BackButton = {
+  show(): void;
+  hide(): void;
+  onClick(cb: () => void): void;
+  offClick(cb: () => void): void;
+};
+
 export type WebApp = {
   initData: string;
+  initDataUnsafe?: {
+    user?: { first_name?: string; last_name?: string; username?: string };
+    start_param?: string;
+  };
+  BackButton?: BackButton;
   colorScheme: "light" | "dark";
   ready(): void;
   expand(): void;
