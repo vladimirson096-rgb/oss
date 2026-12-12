@@ -11,9 +11,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const TORQUE_MAX = 35;
 const ARC_LEN = 151; // length of the gauge arc path below
 
-type Props = { title: string; lead: string; note: string };
+type Props = { note: string };
 
-export function Hero({ title, lead, note }: Props) {
+export function ImplantStory({ note }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -43,13 +43,14 @@ export function Hero({ title, lead, note }: Props) {
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Page-load: text settles once, the scene waits for scroll.
+        // Text rises in when the section enters; the implant waits for scroll.
         gsap.from(intro, {
-          y: 24,
+          y: 28,
           opacity: 0,
           duration: 0.9,
           ease: "power3.out",
           stagger: 0.08,
+          scrollTrigger: { trigger: root.current, start: "top 70%" },
         });
 
         const state = { torque: 0 };
@@ -88,29 +89,33 @@ export function Hero({ title, lead, note }: Props) {
   );
 
   return (
-    <section ref={root} id="top" className="relative overflow-hidden" aria-labelledby="hero-title">
-      <div className="mx-auto grid min-h-[100svh] max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-20 pb-8 md:pt-24 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:px-8">
-        <div className="max-w-[640px]">
-          <h1 id="hero-title" data-intro className="t-display text-ink text-balance">
-            {title}
-          </h1>
-          <p data-intro className="t-lead text-ink-soft mt-6 max-w-[52ch]">
-            {lead}
+    <section ref={root} id="technology" className="relative overflow-hidden" aria-labelledby="tech-title">
+      <div className="mx-auto grid min-h-[100svh] max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-20 pb-8 md:grid-cols-2 md:gap-10 md:px-8">
+        <div className="max-w-[560px]">
+          <p data-intro className="t-eyebrow">
+            Технология
           </p>
-          <div data-intro className="mt-9 flex flex-wrap gap-3">
-            <a
-              href="#catalog"
-              className="bg-gold text-ink hover:bg-gold-deep hover:text-paper inline-flex h-12 items-center rounded-full px-6 font-semibold md:h-13 md:px-7 transition-colors"
-            >
-              Открыть каталог
-            </a>
-            <a
-              href="#contact"
-              className="border-ink/25 text-ink hover:border-ink inline-flex h-12 items-center rounded-full border px-6 font-medium md:h-13 md:px-7 transition-colors"
-            >
-              Запросить счёт
-            </a>
-          </div>
+          <h2 id="tech-title" data-intro className="t-h2 mt-3 text-balance">
+            Как имплант встаёт в кость
+          </h2>
+          <p data-intro className="t-lead text-ink-soft mt-6 max-w-[46ch]">
+            Прокрутите страницу: имплант вкручивается в челюстную кость, а шкала показывает торк установки.
+            Резьба держит имплант в кости уже в момент установки, это называется первичной стабильностью.
+          </p>
+          <dl data-intro className="border-ink/10 mt-9 grid max-w-[460px] grid-cols-3 border-t pt-6">
+            <div>
+              <dt className="text-ink-soft text-sm">Диаметр</dt>
+              <dd className="font-display tabular mt-1 text-2xl font-extrabold">4.0 мм</dd>
+            </div>
+            <div>
+              <dt className="text-ink-soft text-sm">Длина</dt>
+              <dd className="font-display tabular mt-1 text-2xl font-extrabold">10 мм</dd>
+            </div>
+            <div>
+              <dt className="text-ink-soft text-sm">Торк</dt>
+              <dd className="font-display tabular mt-1 text-2xl font-extrabold">35 Н·см</dd>
+            </div>
+          </dl>
         </div>
 
         <div className="relative mx-auto h-[52svh] w-full max-w-[420px] md:h-[82svh]">
@@ -131,7 +136,7 @@ export function Hero({ title, lead, note }: Props) {
                 data-torque-arc
                 d="M 12 62 A 48 48 0 0 1 108 62"
                 fill="none"
-                stroke="var(--color-gold)"
+                stroke="var(--color-brand)"
                 strokeWidth="9"
                 strokeLinecap="round"
                 strokeDasharray={ARC_LEN}
@@ -139,7 +144,7 @@ export function Hero({ title, lead, note }: Props) {
               />
             </svg>
             <figcaption className="leading-tight">
-              <span className="tabular font-display text-ink block text-2xl font-semibold">
+              <span className="tabular font-display text-ink block text-2xl font-extrabold">
                 <span data-torque-value>0</span>
                 <span className="text-titanium ml-1 text-sm font-normal">Н·см</span>
               </span>

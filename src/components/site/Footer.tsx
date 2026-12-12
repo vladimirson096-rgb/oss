@@ -11,7 +11,7 @@ export function Footer({ content }: { content: SiteContent }) {
         <a href={telHref(content.phone)} className="tabular text-ink">
           {formatUzPhone(content.phone)}
         </a>
-        <p>© Dentaplant, Ташкент</p>
+        <p>© Представительство Osstem Implant в Ташкенте</p>
       </div>
     </footer>
   );

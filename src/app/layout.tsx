@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/unbounded";
+import "@fontsource-variable/manrope";
 import "@fontsource-variable/onest";
 import "./globals.css";
 import { HydrationMarker } from "@/components/HydrationMarker";
 
 export const metadata: Metadata = {
   title: {
-    default: "Dentaplant: дентальные импланты и стоматологическое оборудование в Ташкенте",
-    template: "%s | Dentaplant",
+    default: "Osstem Implant в Узбекистане: импланты и оборудование в Ташкенте",
+    template: "%s | Osstem Tashkent",
   },
   description:
-    "Импланты DP Conical, хирургические наборы, установки, автоклавы и КЛКТ со склада в Ташкенте. Цены в сумах, доставка по Узбекистану.",
+    "Представительство Osstem Implant в Ташкенте: имплантационные системы, хирургические наборы и стоматологическое оборудование. Цены в сумах, доставка по Узбекистану.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#102a3a",
+  themeColor: "#e3051b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

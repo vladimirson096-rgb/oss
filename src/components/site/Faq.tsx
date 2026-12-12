@@ -9,10 +9,11 @@ export function Faq({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(items[0]?.id ?? null);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-ink text-paper py-24 md:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="bg-night py-24 text-white md:py-32">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
         <div>
-          <h2 id="faq-title" className="t-h2 max-w-[14ch]">
+          <p className="t-eyebrow">FAQ</p>
+          <h2 id="faq-title" className="t-h2 mt-3 max-w-[14ch]">
             Частые вопросы
           </h2>
           <p className="text-titanium-light mt-5 max-w-[40ch]">
@@ -21,7 +22,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
           <button
             type="button"
             onClick={() => openAssistant()}
-            className="border-paper/30 hover:border-paper mt-7 h-12 rounded-full border px-6 font-medium transition-colors"
+            className="bg-brand hover:bg-brand-deep mt-7 h-12 rounded-full px-6 font-semibold transition-colors"
           >
             Спросить ассистента
           </button>
@@ -47,7 +48,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                       viewBox="0 0 20 20"
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.2 }}
-                      className="text-gold shrink-0"
+                      className="text-brand shrink-0"
                       aria-hidden
                     >
                       <path

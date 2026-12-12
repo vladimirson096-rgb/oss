@@ -5,9 +5,12 @@ export function OrderSteps({ steps }: { steps: SiteContent["steps"] }) {
     <section id="order" aria-labelledby="order-title" className="py-24 md:py-32">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
         <div>
-          <h2 id="order-title" className="t-h2 max-w-[14ch] md:sticky md:top-28">
-            Как заказать
-          </h2>
+          <div className="md:sticky md:top-28">
+            <p className="t-eyebrow">Заказ</p>
+            <h2 id="order-title" className="t-h2 mt-3 max-w-[14ch]">
+              Как заказать
+            </h2>
+          </div>
         </div>
         <ol className="relative">
           {steps.map((s, i) => (
@@ -19,7 +22,7 @@ export function OrderSteps({ steps }: { steps: SiteContent["steps"] }) {
                 />
               )}
               <span
-                className="font-display text-ink border-titanium-light bg-paper relative flex h-12 w-12 items-center justify-center rounded-full border-2 text-lg font-semibold"
+                className="font-display bg-brand relative flex h-12 w-12 items-center justify-center rounded-full text-lg font-extrabold text-white"
                 aria-hidden
               >
                 {i + 1}

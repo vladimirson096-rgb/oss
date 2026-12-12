@@ -182,7 +182,7 @@ export function LeadForm({
             className={
               tone === "telegram"
                 ? "h-12 rounded-[10px] bg-[var(--tg-theme-button-color,#2c6fb7)] font-semibold text-[var(--tg-theme-button-text-color,#fff)] disabled:opacity-60"
-                : "bg-ink text-paper hover:bg-cobalt-deep h-13 rounded-full px-8 font-semibold transition-colors disabled:opacity-60 md:justify-self-start"
+                : "bg-brand hover:bg-brand-deep h-13 text-white rounded-full px-8 font-semibold transition-colors disabled:opacity-60 md:justify-self-start"
             }
           >
             {status === "sending" ? "Отправляем…" : "Отправить заявку"}

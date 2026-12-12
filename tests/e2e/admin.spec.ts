@@ -14,15 +14,13 @@ test("admin is protected and rejects a wrong password", async ({ page }) => {
 test("content edits are published to the site", async ({ page }) => {
   await loginAdmin(page);
   await gotoReady(page, "/admin/content");
-  await page.getByLabel("Заголовок", { exact: true }).fill("Импланты и оборудование для клиник Узбекистана");
+  await page.getByLabel("Заголовок", { exact: true }).fill("Osstem Implant для клиник Узбекистана");
   await page.getByLabel("Телефон").fill("+998 (71) 200-60-60");
   await page.getByRole("button", { name: "Сохранить и опубликовать" }).click();
   await expect(page.getByText("Контент сохранён и опубликован.")).toBeVisible();
 
   await gotoReady(page, "/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Импланты и оборудование для клиник Узбекистана",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Osstem Implant для клиник Узбекистана");
   await expect(page.getByRole("banner").getByRole("link", { name: "+998 (71) 200-60-60" })).toBeVisible();
 });
 

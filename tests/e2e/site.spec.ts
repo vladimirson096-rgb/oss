@@ -4,7 +4,7 @@ import { gotoReady } from "./helpers";
 test.describe("public site", () => {
   test("hero, catalog prices in UZS and diameter colour coding", async ({ page }) => {
     await gotoReady(page, "/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Импланты и оборудование");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Osstem Implant");
     await expect(page.getByRole("img", { name: /имплант диаметром 4 мм/ })).toBeVisible();
 
     const rows = page.locator("#catalog-panel tbody tr");
@@ -13,10 +13,37 @@ test.describe("public site", () => {
     await expect(rows.first()).toContainText("Ø 3.5");
   });
 
-  test("torque gauge fills while scrolling through the hero", async ({ page }) => {
+  test("hero video is muted, looping and can be paused", async ({ page }) => {
+    await gotoReady(page, "/");
+    const video = page.locator("#top video");
+    await expect(video).toHaveAttribute("src", "/video/osstem-commercial.mp4");
+    expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop)).toBe(true);
+    // Open-source Chromium ships without H.264; playback is only checked where the codec exists.
+    const h264 = await video.evaluate((v: HTMLVideoElement) =>
+      v.canPlayType('video/mp4; codecs="avc1.4D401F"'),
+    );
+    test.skip(!h264, "browser has no H.264 decoder");
+    const toggle = page.getByTestId("hero-video-toggle");
+    await expect(toggle).toHaveAttribute("aria-label", "Остановить видео");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-label", "Запустить видео");
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  });
+
+  test("served video file has no audio track", async ({ request }) => {
+    const res = await request.get("/video/osstem-commercial.mp4");
+    expect(res.status()).toBe(200);
+    const body = await res.body();
+    // An AAC track would carry an "mp4a" sample entry.
+    expect(body.includes(Buffer.from("mp4a"))).toBe(false);
+    expect(body.includes(Buffer.from("avc1"))).toBe(true);
+  });
+
+  test("torque gauge fills while scrolling through the implant section", async ({ page }) => {
     await gotoReady(page, "/");
     const torque = page.locator("[data-torque-value]");
     await expect(torque).toHaveText("0");
+    await page.locator("#technology").scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 1400);
     await expect(torque).toHaveText("35", { timeout: 5000 });
   });
@@ -62,6 +89,6 @@ test.describe("public site", () => {
       .getByRole("link", { name: "Каталог" })
       .click();
     await page.getByTestId("assistant-toggle").click();
-    await expect(page.getByRole("dialog", { name: "AI-ассистент Dentaplant" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "AI-ассистент Osstem" })).toBeVisible();
   });
 });

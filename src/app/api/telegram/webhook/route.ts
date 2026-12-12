@@ -34,7 +34,7 @@ async function handle(update: Update) {
     await tgApi("sendMessage", {
       chat_id: chatId,
       text:
-        "Здравствуйте! Это Dentaplant: импланты, инструменты и оборудование со склада в Ташкенте.\n\n" +
+        "Здравствуйте! Это представительство Osstem Implant в Ташкенте: импланты, инструменты и оборудование со склада.\n\n" +
         "Откройте каталог кнопкой ниже или задайте вопрос прямо здесь, ассистент ответит.",
       reply_markup: miniAppButton(),
     });

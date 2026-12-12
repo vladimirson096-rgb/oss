@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 
-export const metadata: Metadata = { title: "Dentaplant в Telegram", robots: { index: false } };
+export const metadata: Metadata = { title: "Osstem Tashkent в Telegram", robots: { index: false } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1 };
 
 export default function TgLayout({ children }: { children: React.ReactNode }) {

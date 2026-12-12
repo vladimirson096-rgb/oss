@@ -1,5 +1,5 @@
 {
-  "name": "dentaplant",
+  "name": "osstem",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -19,8 +19,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/onest": "^5.3.2",
-    "@fontsource-variable/unbounded": "^5.3.1",
     "@google/genai": "^3.9.0",
     "@gsap/react": "^2.1.2",
     "@neondatabase/serverless": "^1.2.2",

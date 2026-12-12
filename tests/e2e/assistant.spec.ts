@@ -8,7 +8,7 @@ const NEW_QUESTION = "Есть ли у вас пьезохирургически
 test("answers from the knowledge base first", async ({ page }) => {
   await gotoReady(page, "/");
   await page.getByTestId("assistant-toggle").click();
-  const panel = page.getByRole("dialog", { name: "AI-ассистент Dentaplant" });
+  const panel = page.getByRole("dialog", { name: "AI-ассистент Osstem" });
   await panel.getByRole("button", { name: "Какая гарантия на импланты?" }).click();
   await expect(panel.locator('[data-role="assistant"]').last()).toContainText("пожизненная гарантия");
   await expect(panel.getByText("Ответ сгенерирован AI")).toHaveCount(0);
@@ -17,7 +17,7 @@ test("answers from the knowledge base first", async ({ page }) => {
 test("unknown question goes to the agent and is stored as unverified", async ({ page }) => {
   await gotoReady(page, "/");
   await page.getByTestId("assistant-toggle").click();
-  const panel = page.getByRole("dialog", { name: "AI-ассистент Dentaplant" });
+  const panel = page.getByRole("dialog", { name: "AI-ассистент Osstem" });
   await panel.getByLabel("Ваш вопрос").fill(NEW_QUESTION);
   await panel.getByRole("button", { name: "Отправить вопрос" }).click();
   await expect(panel.locator('[data-role="assistant"]').last()).toContainText("Тестовый ответ ассистента");
@@ -47,7 +47,7 @@ test("manager edits the logged message and the assistant reuses the corrected an
   await gotoReady(page, "/");
   await page.evaluate(() => sessionStorage.clear());
   await page.getByTestId("assistant-toggle").click();
-  const panel = page.getByRole("dialog", { name: "AI-ассистент Dentaplant" });
+  const panel = page.getByRole("dialog", { name: "AI-ассистент Osstem" });
   await panel.getByLabel("Ваш вопрос").fill(NEW_QUESTION);
   await panel.getByLabel("Ваш вопрос").press("Enter");
   await expect(panel.locator('[data-role="assistant"]').last()).toContainText("DP-Piezo");

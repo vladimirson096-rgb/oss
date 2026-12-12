@@ -31,7 +31,7 @@ export function AssistantWidget() {
           <motion.section
             id="assistant-panel"
             role="dialog"
-            aria-label="AI-ассистент Dentaplant"
+            aria-label="AI-ассистент Osstem"
             className="bg-paper text-ink fixed inset-x-2 bottom-2 flex h-[min(620px,calc(100svh-16px))] flex-col overflow-hidden rounded-[var(--radius-l)] shadow-[0_24px_60px_-12px_rgba(16,42,58,0.35)] md:absolute md:inset-x-auto md:right-0 md:bottom-0 md:h-[min(620px,calc(100svh-48px))] md:w-[400px]"
             style={{ transformOrigin: "bottom right" }}
             initial={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -39,15 +39,15 @@ export function AssistantWidget() {
             exit={{ opacity: 0, scale: 0.7, y: 16 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
           >
-            <header className="bg-ink text-paper flex items-center justify-between gap-3 px-5 py-4">
+            <header className="bg-brand text-white flex items-center justify-between gap-3 px-5 py-4">
               <div>
-                <h2 className="font-display text-[17px] font-medium">Ассистент Dentaplant</h2>
-                <p className="text-titanium-light text-xs">Каталог, цены в сумах, доставка, гарантия</p>
+                <h2 className="font-display text-[17px] font-medium">Ассистент Osstem</h2>
+                <p className="text-xs text-white/80">Каталог, цены в сумах, доставка, гарантия</p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="text-titanium-light hover:text-paper -mr-1 p-1.5"
+                className="-mr-1 p-1.5 text-white/80 hover:text-white"
                 aria-label="Свернуть ассистента"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
@@ -74,7 +74,7 @@ export function AssistantWidget() {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="assistant-panel"
-            className="bg-ink text-paper group flex h-14 items-center gap-3 rounded-full pr-2 pl-2 md:pr-5 shadow-[0_12px_32px_-8px_rgba(16,42,58,0.5)]"
+            className="bg-night text-white group flex h-14 items-center gap-3 rounded-full pr-2 pl-2 md:pr-5 shadow-[0_12px_32px_-8px_rgba(16,42,58,0.5)]"
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
@@ -82,11 +82,11 @@ export function AssistantWidget() {
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
           >
-            <span className="bg-gold relative flex h-10 w-10 items-center justify-center rounded-full">
+            <span className="bg-brand relative flex h-10 w-10 items-center justify-center rounded-full">
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
                 <path
                   d="M4 5 Q4 3 6 3 H14 Q16 3 16 5 V11 Q16 13 14 13 H9 L5 16.5 V13 Q4 13 4 11 Z"
-                  fill="var(--color-ink)"
+                  fill="#fff"
                 />
               </svg>
               <span

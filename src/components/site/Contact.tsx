@@ -7,7 +7,8 @@ export function Contact({ content, products }: { content: SiteContent; products:
     <section id="contact" aria-labelledby="contact-title" className="py-24 md:py-32">
       <div className="mx-auto grid max-w-[1240px] gap-14 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
         <div>
-          <h2 id="contact-title" className="t-h2 max-w-[14ch]">
+          <p className="t-eyebrow">Контакты</p>
+          <h2 id="contact-title" className="t-h2 mt-3 max-w-[14ch]">
             Запросить счёт
           </h2>
           <p className="text-ink-soft mt-5 max-w-[44ch]">
@@ -25,7 +26,7 @@ export function Contact({ content, products }: { content: SiteContent; products:
             <div>
               <dt className="text-ink-soft text-sm">Telegram</dt>
               <dd>
-                <a href={`https://t.me/${content.telegram}`} className="text-cobalt font-medium">
+                <a href={`https://t.me/${content.telegram}`} className="text-brand font-semibold">
                   @{content.telegram}
                 </a>
               </dd>
@@ -40,7 +41,7 @@ export function Contact({ content, products }: { content: SiteContent; products:
             </div>
           </dl>
         </div>
-        <div className="bg-paper-deep/70 rounded-[var(--radius-l)] p-6 md:p-10">
+        <div className="bg-paper-deep rounded-[var(--radius-l)] p-6 md:p-10">
           <LeadForm products={products.map((p) => ({ slug: p.slug, name: p.name }))} />
         </div>
       </div>

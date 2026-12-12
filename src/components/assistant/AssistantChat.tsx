@@ -217,7 +217,7 @@ export function AssistantChat({
         <button
           type="submit"
           disabled={busy || input.trim().length < 2}
-          className="bg-gold text-ink flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-40"
+          className="bg-brand flex h-11 w-11 text-white shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-40"
           aria-label="Отправить вопрос"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>

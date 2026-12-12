@@ -10,7 +10,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     <div className="min-h-svh md:grid md:grid-cols-[232px_1fr]">
       <aside className="bg-ink text-paper flex flex-col gap-6 px-4 py-5 md:sticky md:top-0 md:h-svh md:py-7">
         <Link href="/admin" className="font-display px-4 text-lg font-semibold">
-          Dentaplant<span className="text-gold"> admin</span>
+          OSSTEM<span className="text-brand"> admin</span>
         </Link>
         <AdminNav />
         <div className="flex gap-5 px-4 text-sm md:mt-auto md:flex-col md:gap-2">

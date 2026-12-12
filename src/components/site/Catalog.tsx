@@ -27,19 +27,24 @@ export function Catalog({ products }: { products: Product[] }) {
   );
 
   return (
-    <section id="catalog" aria-labelledby="catalog-title" className="bg-paper-deep/60 py-24 md:py-32">
+    <section id="catalog" aria-labelledby="catalog-title" className="bg-paper-deep py-24 md:py-32">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <h2 id="catalog-title" className="t-h2 max-w-[18ch]">
-              Каталог с ценами в сумах
+            <p className="t-eyebrow">Каталог</p>
+            <h2 id="catalog-title" className="t-h2 mt-3 max-w-[18ch]">
+              Цены в сумах
             </h2>
             <p className="text-ink-soft mt-4 max-w-[56ch]">
               Цвет метки у импланта совпадает с цветом анодирования абатмента и обозначает диаметр.
             </p>
           </div>
 
-          <div role="tablist" aria-label="Категории каталога" className="bg-paper flex rounded-full p-1">
+          <div
+            role="tablist"
+            aria-label="Категории каталога"
+            className="flex rounded-full bg-white p-1 shadow-[0_1px_2px_rgba(18,20,24,0.06)]"
+          >
             {TABS.map((t) => (
               <button
                 key={t}
@@ -49,13 +54,13 @@ export function Catalog({ products }: { products: Product[] }) {
                 aria-controls="catalog-panel"
                 onClick={() => setTab(t)}
                 className={`relative rounded-full px-4 py-2.5 text-sm font-medium transition-colors md:px-5 ${
-                  tab === t ? "text-paper" : "text-ink-soft hover:text-ink"
+                  tab === t ? "text-white" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {tab === t && (
                   <motion.span
                     layoutId="catalog-tab"
-                    className="bg-ink absolute inset-0 rounded-full"
+                    className="bg-brand absolute inset-0 rounded-full"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -145,7 +150,7 @@ function ImplantTable({ items, onOpen }: { items: Product[]; onOpen: (p: Product
               <td className="py-5 text-right">
                 <button
                   type="button"
-                  className="text-cobalt font-medium underline-offset-4 hover:underline"
+                  className="text-brand font-semibold underline-offset-4 hover:underline"
                   onClick={(e) => {
                     e.stopPropagation();
                     onOpen(p);

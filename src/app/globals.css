@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #eef2f4;
-  --color-paper-deep: #e1e8ec;
-  --color-ink: #102a3a;
-  --color-ink-soft: #3c5566;
-  --color-titanium: #7d8b95;
-  --color-titanium-light: #b7c1c8;
+  --color-paper: #ffffff;
+  --color-paper-deep: #f2f3f5;
+  --color-ink: #121418;
+  --color-ink-soft: #4b525c;
+  --color-titanium: #858d97;
+  --color-titanium-light: #c4c9cf;
+  --color-brand: #e3051b;
+  --color-brand-deep: #b20015;
+  --color-night: #0d0f12;
   --color-gold: #c99a2e;
   --color-gold-deep: #9c7416;
   --color-violet: #6a4c9c;
@@ -17,7 +20,7 @@
   --color-danger: #b4372f;
   --color-ok: #2f7d5b;
 
-  --font-display: "Unbounded Variable", "Arial Black", sans-serif;
+  --font-display: "Manrope Variable", "Arial", sans-serif;
   --font-sans: "Onest Variable", system-ui, sans-serif;
 
   --radius-s: 6px;
@@ -67,21 +70,28 @@ body {
 /* Type scale: 1.25 ratio on a 17px base */
 .t-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.4rem + 4.2vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
 }
 .t-h2 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.9rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.t-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
 }
 .t-h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 1.2rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -95,8 +105,8 @@ body {
 .tg-root {
   background: var(--tg-theme-bg-color, var(--color-paper));
   color: var(--tg-theme-text-color, var(--color-ink));
-  --color-paper: var(--tg-theme-bg-color, #eef2f4);
-  --color-paper-deep: var(--tg-theme-secondary-bg-color, #e1e8ec);
-  --color-ink: var(--tg-theme-text-color, #102a3a);
-  --color-ink-soft: var(--tg-theme-hint-color, #3c5566);
+  --color-paper: var(--tg-theme-bg-color, #ffffff);
+  --color-paper-deep: var(--tg-theme-secondary-bg-color, #f2f3f5);
+  --color-ink: var(--tg-theme-text-color, #121418);
+  --color-ink-soft: var(--tg-theme-hint-color, #4b525c);
 }

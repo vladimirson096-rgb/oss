@@ -55,7 +55,7 @@ function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
         <input className={inputCls} name="sort" type="number" defaultValue={p?.sort ?? 0} />
       </Field>
       <Field label="Бренд">
-        <input className={inputCls} name="brand" defaultValue={p?.brand ?? "Dentaplant"} />
+        <input className={inputCls} name="brand" defaultValue={p?.brand ?? "Osstem"} />
       </Field>
       <label className="flex items-center gap-2 self-end pb-2 text-sm">
         <input type="checkbox" name="inStock" defaultChecked={p?.inStock ?? true} /> В наличии
@@ -89,7 +89,7 @@ export function ProductsManager({ products }: { products: Product[] }) {
       <button
         type="button"
         onClick={() => setEditing(editing === "new" ? null : "new")}
-        className="bg-gold text-ink h-10 rounded-full px-5 text-sm font-semibold"
+        className="bg-brand h-10 rounded-full text-white px-5 text-sm font-semibold"
       >
         Добавить товар
       </button>
