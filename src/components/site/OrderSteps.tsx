@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/lib/types";
+import { LineReveal } from "./LineReveal";
 
 export function OrderSteps({ steps }: { steps: SiteContent["steps"] }) {
   return (
@@ -7,19 +8,18 @@ export function OrderSteps({ steps }: { steps: SiteContent["steps"] }) {
         <div>
           <div className="md:sticky md:top-28">
             <p className="t-eyebrow">Заказ</p>
-            <h2 id="order-title" className="t-h2 mt-3 max-w-[14ch]">
+            <LineReveal id="order-title" className="t-h2 mt-3 max-w-[14ch]">
               Как заказать
-            </h2>
+            </LineReveal>
           </div>
         </div>
         <ol className="relative">
           {steps.map((s, i) => (
             <li key={i} className="relative grid grid-cols-[56px_1fr] gap-5 pb-10 last:pb-0">
               {i < steps.length - 1 && (
-                <span
-                  className="bg-titanium-light absolute top-12 bottom-1 left-[23px] w-[2px]"
-                  aria-hidden
-                />
+                <span className="bg-titanium-light absolute top-12 bottom-1 left-[23px] w-[2px]" aria-hidden>
+                  <span className="step-rule bg-brand absolute inset-0" />
+                </span>
               )}
               <span
                 className="font-display bg-brand relative flex h-12 w-12 items-center justify-center rounded-full text-lg font-extrabold text-white"

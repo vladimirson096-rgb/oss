@@ -7,6 +7,13 @@
       "source": "designed-by-ai/skills",
       "sourceType": "github"
     },
+    "frontend-atlas": {
+      "commit": "8c51536e2525797f0e5a0743bf68cf03b3bfaf61",
+      "computedHash": "154285ee546b873bde0edcd0b1f850a09462506e156f0c74010faadb1f99ff4e",
+      "skillPath": "skills/frontend-atlas/SKILL.md",
+      "source": "flash-hero/GOATED-UI-SKILL",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",

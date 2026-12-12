@@ -22,7 +22,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
           <button
             type="button"
             onClick={() => openAssistant()}
-            className="bg-brand hover:bg-brand-deep mt-7 h-12 rounded-full px-6 font-semibold transition-colors"
+            className="press bg-brand hover:bg-brand-deep mt-7 h-12 rounded-full px-6 font-semibold transition-colors"
           >
             Спросить ассистента
           </button>

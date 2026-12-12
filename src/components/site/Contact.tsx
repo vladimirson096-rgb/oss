@@ -1,4 +1,5 @@
 import { formatUzPhone, telHref, telegramBotLink } from "@/lib/format";
+import { LineReveal } from "./LineReveal";
 import type { Product, SiteContent } from "@/lib/types";
 import { LeadForm } from "./LeadForm";
 
@@ -8,9 +9,9 @@ export function Contact({ content, products }: { content: SiteContent; products:
       <div className="mx-auto grid max-w-[1240px] gap-14 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
         <div>
           <p className="t-eyebrow">Контакты</p>
-          <h2 id="contact-title" className="t-h2 mt-3 max-w-[14ch]">
+          <LineReveal id="contact-title" className="t-h2 mt-3 max-w-[14ch]">
             Запросить счёт
-          </h2>
+          </LineReveal>
           <p className="text-ink-soft mt-5 max-w-[44ch]">
             Оставьте номер, менеджер уточнит размеры и пришлёт счёт. Заявка сразу приходит нам в Telegram.
           </p>

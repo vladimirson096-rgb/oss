@@ -1,12 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { DUR, EASE, STAGGER, gsap, useGSAP } from "@/lib/motion";
 import { ImplantScene, IMPLANT_TRAVEL } from "./ImplantScene";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const TORQUE_MAX = 35;
 const ARC_LEN = 151; // length of the gauge arc path below
@@ -42,29 +38,13 @@ export function ImplantStory({ note }: Props) {
         setTorque(TORQUE_MAX);
       });
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Text rises in when the section enters; the implant waits for scroll.
-        gsap.from(intro, {
-          y: 28,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: root.current, start: "top 70%" },
-        });
-
+      const build = (trigger: Element | null, start: string, end: string) => {
         const state = { torque: 0 };
+        // No pin: the layout is a CSS sticky track (pin measured CLS 1.65), GSAP only scrubs.
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: root.current,
-            start: "bottom bottom",
-            end: "+=110%",
-            pin: true,
-            scrub: 0.6,
-          },
+          scrollTrigger: { trigger, start, end, scrub: 0.6 },
         });
-
         tl.to(implant, { y: IMPLANT_TRAVEL, duration: 1 }, 0)
           // Threads stay fixed in the bone while the body advances: reads as rotation.
           .to(threads, { y: -IMPLANT_TRAVEL, duration: 1 }, 0)
@@ -81,6 +61,26 @@ export function ImplantStory({ note }: Props) {
           )
           .to(torqueArc, { strokeDashoffset: 0, duration: 0.73, ease: "power2.in" }, 0.27)
           .to(callouts, { opacity: 1, duration: 0.12 }, 0.9);
+      };
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(intro, {
+          y: 12,
+          autoAlpha: 0,
+          duration: DUR.slow,
+          ease: EASE.out,
+          stagger: STAGGER.lines,
+          scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
+        });
+      });
+
+      // Desktop: the section is 230svh tall, its grid sticks for the whole track.
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+        build(root.current, "top top", "bottom bottom");
+      });
+      // Phones: no sticky (text and scene do not fit one screen); scrub while the scene crosses the viewport.
+      mm.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => {
+        build(q("[data-scene]")[0] ?? null, "top 85%", "bottom 40%");
       });
 
       return () => mm.revert();
@@ -89,8 +89,13 @@ export function ImplantStory({ note }: Props) {
   );
 
   return (
-    <section ref={root} id="technology" className="relative overflow-hidden" aria-labelledby="tech-title">
-      <div className="mx-auto grid min-h-[100svh] max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-20 pb-8 md:grid-cols-2 md:gap-10 md:px-8">
+    <section
+      ref={root}
+      id="technology"
+      className="relative overflow-clip md:h-[230svh]"
+      aria-labelledby="tech-title"
+    >
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-20 pb-8 md:sticky md:top-0 md:h-svh md:grid-cols-2 md:gap-10 md:px-8 md:pt-16">
         <div className="max-w-[560px]">
           <p data-intro className="t-eyebrow">
             Технология
@@ -118,7 +123,7 @@ export function ImplantStory({ note }: Props) {
           </dl>
         </div>
 
-        <div className="relative mx-auto h-[52svh] w-full max-w-[420px] md:h-[82svh]">
+        <div data-scene className="relative mx-auto h-[52svh] w-full max-w-[420px] md:h-[78svh]">
           <ImplantScene />
           <figure
             className="bg-paper/85 absolute top-4 left-0 flex items-center gap-3 rounded-[var(--radius-m)] px-3 py-2 backdrop-blur md:top-10 md:-left-6"

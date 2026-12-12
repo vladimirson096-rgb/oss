@@ -55,7 +55,7 @@ export function Header({ phone, telegram }: { phone: string; telegram: string })
           href={telegramBotLink(telegram, "header")}
           target="_blank"
           rel="noopener"
-          className="bg-brand hover:bg-brand-deep hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors md:inline-flex"
+          className="press bg-brand hover:bg-brand-deep hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors md:inline-flex"
         >
           <TelegramIcon className="h-4 w-4" />
           Mini App

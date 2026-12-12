@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { LineReveal } from "./LineReveal";
 
 type Props = { title: string; lead: string };
 
@@ -69,15 +70,15 @@ export function VideoHero({ title, lead }: Props) {
           <span className="bg-brand h-2 w-2 rounded-full" aria-hidden />
           Представительство в Ташкенте
         </motion.p>
-        <motion.h1
+        <LineReveal
+          as="h1"
           id="hero-title"
+          on="load"
+          delay={0.1}
           className="t-display mt-5 max-w-[14ch] text-balance"
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.08, ease: [0.2, 0.8, 0.2, 1] }}
         >
           {title}
-        </motion.h1>
+        </LineReveal>
         <motion.p
           className="t-lead mt-6 max-w-[52ch] text-white/85"
           initial={reduce ? false : { opacity: 0, y: 20 }}
@@ -94,13 +95,13 @@ export function VideoHero({ title, lead }: Props) {
         >
           <a
             href="#catalog"
-            className="bg-brand hover:bg-brand-deep inline-flex h-13 items-center rounded-full px-7 font-semibold transition-colors"
+            className="press bg-brand hover:bg-brand-deep inline-flex h-13 items-center rounded-full px-7 font-semibold transition-colors"
           >
             Открыть каталог
           </a>
           <a
             href="#contact"
-            className="inline-flex h-13 items-center rounded-full border border-white/40 px-7 font-medium transition-colors hover:border-white hover:bg-white/10"
+            className="press inline-flex h-13 items-center rounded-full border border-white/40 px-7 font-medium transition-colors hover:border-white hover:bg-white/10"
           >
             Запросить счёт
           </a>

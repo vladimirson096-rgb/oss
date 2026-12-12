@@ -4,7 +4,7 @@
  */
 export function Logo({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
-    <span className={`inline-flex items-baseline gap-2 ${className}`}>
+    <span className={`inline-flex shrink-0 items-baseline gap-2 whitespace-nowrap ${className}`}>
       <span
         className={`font-display text-[22px] leading-none font-extrabold tracking-[-0.02em] ${
           tone === "light" ? "text-white" : "text-brand"

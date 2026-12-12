@@ -38,7 +38,7 @@ export async function TelegramApp({ username }: { username: string }) {
             target="_blank"
             rel="noopener"
             data-testid="telegram-app-link"
-            className="text-brand mt-9 inline-flex h-13 items-center gap-2.5 rounded-full bg-white px-7 font-semibold transition-transform hover:-translate-y-0.5"
+            className="press text-brand mt-9 inline-flex h-13 items-center gap-2.5 rounded-full bg-white px-7 font-semibold"
           >
             <TelegramIcon className="h-5 w-5" />
             Открыть в Telegram

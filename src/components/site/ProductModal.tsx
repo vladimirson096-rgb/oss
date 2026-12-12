@@ -102,7 +102,7 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
               </div>
               <button
                 type="button"
-                className="bg-brand hover:bg-brand-deep h-12 text-white rounded-full px-7 font-semibold transition-colors"
+                className="press bg-brand hover:bg-brand-deep h-12 text-white rounded-full px-7 font-semibold transition-colors"
                 onClick={() => {
                   onClose();
                   requestQuote(product.slug);

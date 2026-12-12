@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { LineReveal } from "./LineReveal";
 import { AnimatePresence, motion } from "motion/react";
 import { formatUzs } from "@/lib/format";
 import { CATEGORY_LABEL, diameterColor, type Product, type ProductCategory } from "@/lib/types";
@@ -32,9 +33,9 @@ export function Catalog({ products }: { products: Product[] }) {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="t-eyebrow">Каталог</p>
-            <h2 id="catalog-title" className="t-h2 mt-3 max-w-[18ch]">
+            <LineReveal id="catalog-title" className="t-h2 mt-3 max-w-[18ch]">
               Цены в сумах
-            </h2>
+            </LineReveal>
             <p className="text-ink-soft mt-4 max-w-[56ch]">
               Цвет метки у импланта совпадает с цветом анодирования абатмента и обозначает диаметр.
             </p>

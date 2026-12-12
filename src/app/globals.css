@@ -100,3 +100,80 @@ body {
   font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.55;
 }
+
+/* Motion tokens: Swiss precise preset (docs/design/MOTION.md) */
+:root {
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --m-dur-ui: 160ms;
+  --m-dur-reveal: 500ms;
+  --m-ease-enter: var(--ease-out-quart);
+  --m-ease-move: var(--ease-in-out-cubic);
+  --m-stagger: 40ms;
+  --m-distance: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-distance: 0px;
+    --m-stagger: 0ms;
+  }
+}
+
+/* Press feedback for primary buttons and links styled as buttons */
+.press {
+  transition:
+    transform var(--m-dur-ui) var(--m-ease-enter),
+    background-color var(--m-dur-ui) var(--m-ease-enter),
+    color var(--m-dur-ui) var(--m-ease-enter),
+    border-color var(--m-dur-ui) var(--m-ease-enter);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* SplitText line masks: room for Cyrillic descenders (у, р, д) */
+.line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+[data-split] .line {
+  font-kerning: none;
+}
+
+/* "Как заказать": the rule between steps draws in brand red as it crosses the viewport.
+   CSS scroll-driven (frontend-atlas scroll-css-native #5); without support the grey rule stays. */
+.step-rule {
+  display: none;
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step-rule {
+      display: block;
+      animation: step-rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 60%;
+    }
+  }
+}
+@keyframes step-rule-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Footer wordmark fitted to the container width. --em-width measured for OSSTEM in Manrope 800, -0.04em. */
+.wordmark-wrap {
+  container-type: inline-size;
+}
+.wordmark-fit {
+  --em-width: 3.94;
+  font-size: calc(100cqi / var(--em-width));
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  margin-bottom: -0.06em;
+}
