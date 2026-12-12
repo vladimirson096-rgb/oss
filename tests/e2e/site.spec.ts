@@ -63,6 +63,17 @@ test.describe("public site", () => {
     await expect(page.getByLabel("Товар")).toHaveValue("autoclave-b23");
   });
 
+  test("Telegram Mini App section links to the bot and shows a QR code", async ({ page }) => {
+    await gotoReady(page, "/");
+    const link = page.getByTestId("telegram-app-link");
+    await expect(link).toHaveAttribute("href", "https://t.me/Osstem_Tashkent_bot?start=site");
+    await expect(page.getByRole("img", { name: /QR-код для открытия бота/ })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Mini App" })).toHaveAttribute(
+      "href",
+      "https://t.me/Osstem_Tashkent_bot?start=header",
+    );
+  });
+
   test("lead form validates +998 numbers and submits", async ({ page }) => {
     await gotoReady(page, "/#contact");
     const phone = page.getByLabel("Телефон");
@@ -86,7 +97,7 @@ test.describe("public site", () => {
     await page.getByRole("button", { name: "Открыть меню" }).click();
     await page
       .getByRole("navigation", { name: "Мобильная навигация" })
-      .getByRole("link", { name: "Каталог" })
+      .getByRole("link", { name: "Каталог", exact: true })
       .click();
     await page.getByTestId("assistant-toggle").click();
     await expect(page.getByRole("dialog", { name: "AI-ассистент Osstem" })).toBeVisible();

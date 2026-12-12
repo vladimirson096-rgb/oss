@@ -77,3 +77,8 @@ export function telHref(phone: string): string {
   const n = normalizeUzPhone(phone);
   return n ? `tel:+${n}` : "#";
 }
+
+/** Link that opens the bot; /start replies with the Mini App button. */
+export function telegramBotLink(username: string, payload = "site"): string {
+  return `https://t.me/${username.replace(/^@/, "")}?start=${encodeURIComponent(payload)}`;
+}

@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { ImplantStory } from "@/components/site/ImplantStory";
 import { OrderSteps } from "@/components/site/OrderSteps";
+import { TelegramApp } from "@/components/site/TelegramApp";
 import { VideoHero } from "@/components/site/VideoHero";
 import { getFaq, getProducts, getSiteContent } from "@/lib/data";
 
@@ -14,13 +15,14 @@ export default async function HomePage() {
 
   return (
     <>
-      <Header phone={content.phone} />
+      <Header phone={content.phone} telegram={content.telegram} />
       <main>
         <VideoHero title={content.heroTitle} lead={content.heroLead} />
         <Facts />
         <ImplantStory note={content.heroNote} />
         <Catalog products={products} />
         <OrderSteps steps={content.steps} />
+        <TelegramApp username={content.telegram} />
         <Faq items={faq} />
         <Contact content={content} products={products} />
       </main>

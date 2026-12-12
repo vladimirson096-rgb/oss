@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { formatUzPhone, telHref } from "@/lib/format";
+import { formatUzPhone, telHref, telegramBotLink } from "@/lib/format";
 import { Logo } from "./Logo";
+import { TelegramIcon } from "./TelegramIcon";
 
 const NAV = [
   { href: "#catalog", label: "Каталог" },
@@ -12,7 +13,7 @@ const NAV = [
   { href: "#contact", label: "Контакты" },
 ];
 
-export function Header({ phone }: { phone: string }) {
+export function Header({ phone, telegram }: { phone: string; telegram: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Over the video hero the header is transparent with white text.
@@ -49,6 +50,15 @@ export function Header({ phone }: { phone: string }) {
         </nav>
         <a href={telHref(phone)} className="tabular hidden font-semibold whitespace-nowrap lg:block">
           {formatUzPhone(phone)}
+        </a>
+        <a
+          href={telegramBotLink(telegram, "header")}
+          target="_blank"
+          rel="noopener"
+          className="bg-brand hover:bg-brand-deep hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors md:inline-flex"
+        >
+          <TelegramIcon className="h-4 w-4" />
+          Mini App
         </a>
         <button
           type="button"
@@ -96,6 +106,17 @@ export function Header({ phone }: { phone: string }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={telegramBotLink(telegram, "menu")}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-brand flex items-center gap-2 py-3 font-semibold"
+                >
+                  <TelegramIcon className="h-5 w-5" />
+                  Каталог в Telegram
+                </a>
+              </li>
               <li>
                 <a href={telHref(phone)} className="tabular text-ink-soft block py-3">
                   {formatUzPhone(phone)}

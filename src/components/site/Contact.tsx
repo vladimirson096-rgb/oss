@@ -1,4 +1,4 @@
-import { formatUzPhone, telHref } from "@/lib/format";
+import { formatUzPhone, telHref, telegramBotLink } from "@/lib/format";
 import type { Product, SiteContent } from "@/lib/types";
 import { LeadForm } from "./LeadForm";
 
@@ -26,7 +26,7 @@ export function Contact({ content, products }: { content: SiteContent; products:
             <div>
               <dt className="text-ink-soft text-sm">Telegram</dt>
               <dd>
-                <a href={`https://t.me/${content.telegram}`} className="text-brand font-semibold">
+                <a href={telegramBotLink(content.telegram, "contacts")} className="text-brand font-semibold">
                   @{content.telegram}
                 </a>
               </dd>
