@@ -4,9 +4,11 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { FaqItem } from "@/lib/types";
 import { openAssistant } from "@/lib/events";
+import { useDict } from "@/i18n/client";
 
 export function Faq({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(items[0]?.id ?? null);
+  const t = useDict();
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-night py-24 text-white md:py-32">
@@ -14,17 +16,15 @@ export function Faq({ items }: { items: FaqItem[] }) {
         <div>
           <p className="t-eyebrow">FAQ</p>
           <h2 id="faq-title" className="t-h2 mt-3 max-w-[14ch]">
-            Частые вопросы
+            {t.faq.title}
           </h2>
-          <p className="text-titanium-light mt-5 max-w-[40ch]">
-            Не нашли ответ? Спросите ассистента, он знает каталог и условия поставки.
-          </p>
+          <p className="text-titanium-light mt-5 max-w-[40ch]">{t.faq.lead}</p>
           <button
             type="button"
             onClick={() => openAssistant()}
             className="press bg-brand hover:bg-brand-deep mt-7 h-12 rounded-full px-6 font-semibold transition-colors"
           >
-            Спросить ассистента
+            {t.faq.ask}
           </button>
         </div>
 

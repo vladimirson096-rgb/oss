@@ -4,10 +4,13 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { formatUzs } from "@/lib/format";
 import { requestQuote } from "@/lib/events";
-import { CATEGORY_LABEL, diameterColor, type Product } from "@/lib/types";
+import { useDict, useLang } from "@/i18n/client";
+import { diameterColor, type Product } from "@/lib/types";
 
 export function ProductModal({ product, onClose }: { product: Product | null; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const t = useDict();
+  const lang = useLang();
 
   useEffect(() => {
     if (!product) return;
@@ -34,7 +37,7 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
         >
           <button
             type="button"
-            aria-label="Закрыть"
+            aria-label={t.catalog.close}
             tabIndex={-1}
             className="bg-ink/45 absolute inset-0 cursor-default"
             onClick={onClose}
@@ -54,7 +57,7 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
               type="button"
               onClick={onClose}
               className="text-ink-soft hover:text-ink absolute top-5 right-5 p-1"
-              aria-label="Закрыть карточку товара"
+              aria-label={t.catalog.closeCard}
             >
               <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
                 <path
@@ -74,7 +77,7 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
                   aria-hidden
                 />
               )}
-              {CATEGORY_LABEL[product.category]}
+              {t.catalog.categories[product.category]}
             </p>
             <h3
               id="product-title"
@@ -95,9 +98,11 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="tabular font-display text-2xl font-semibold">{formatUzs(product.priceUzs)}</p>
+                <p className="tabular font-display text-2xl font-semibold">
+                  {formatUzs(product.priceUzs, lang)}
+                </p>
                 <p className={`mt-1 text-sm ${product.inStock ? "text-ok" : "text-titanium"}`}>
-                  {product.inStock ? "В наличии на складе в Ташкенте" : "Под заказ, 2–3 недели"}
+                  {product.inStock ? t.catalog.inStockWarehouse : t.catalog.onOrder}
                 </p>
               </div>
               <button
@@ -108,7 +113,7 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
                   requestQuote(product.slug);
                 }}
               >
-                Запросить счёт
+                {t.catalog.quote}
               </button>
             </div>
           </motion.div>

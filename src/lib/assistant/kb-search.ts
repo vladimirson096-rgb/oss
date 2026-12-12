@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "drizzle-orm";
 import { db } from "@/lib/db/client";
+import type { Lang } from "@/i18n/config";
 
 export type KbCandidate = { id: number; question: string; answer: string; score: number };
 
@@ -8,7 +9,7 @@ export type KbCandidate = { id: number; question: string; answer: string; score:
  * Stems of generic question words. They say nothing about the subject, so "Сколько стоит томограф?"
  * must not match "Сколько стоит имплант?".
  */
-const GENERIC = [
+const GENERIC_RU = [
   "скольк",
   "стоит",
   "стоим",
@@ -32,18 +33,54 @@ const GENERIC = [
   "сколк",
 ];
 
+/** Uzbek has no stemmer in Postgres ('simple' config), so these are whole words. */
+const GENERIC_UZ = [
+  "qancha",
+  "necha",
+  "turadi",
+  "narx",
+  "narxi",
+  "bormi",
+  "bor",
+  "qanday",
+  "qaysi",
+  "kerak",
+  "mumkin",
+  "mumkinmi",
+  "sizda",
+  "sizlarda",
+  "iltimos",
+  "menga",
+  "ayting",
+  "aytib",
+  "bering",
+  "bilmoqchi",
+  "edim",
+  "va",
+  "uchun",
+];
+
+const CONFIG: Record<Lang, { config: string; generic: string[] }> = {
+  ru: { config: "russian", generic: GENERIC_RU },
+  uz: { config: "simple", generic: GENERIC_UZ },
+};
+
 /**
  * Lexical search over the knowledge base.
  * score = max(trigram similarity of the questions, F1 of subject lexemes in query and entry).
- * Lexemes come from the Russian snowball stemmer, so "импланты" and "импланта" match.
+ * Searches only entries of the given language. Lexemes come from that language's stemmer
+ * (Russian; plain words for Uzbek), so "импланты" and "импланта" match.
  */
-export async function searchKb(query: string, limit = 5): Promise<KbCandidate[]> {
-  const q = query.trim().toLowerCase().slice(0, 500);
-  const generic = `{${GENERIC.join(",")}}`;
+export async function searchKb(query: string, lang: Lang = "ru", limit = 5): Promise<KbCandidate[]> {
+  let q = query.trim().toLowerCase().slice(0, 500);
+  // People type o'z / g'oya with an apostrophe; the KB uses the proper oʻ / gʻ (U+02BB).
+  if (lang === "uz") q = q.replace(/([og])[‘’`'ʼ]/g, "$1ʻ");
+  const { config, generic: words } = CONFIG[lang];
+  const generic = `{${words.join(",")}}`;
   const res = await db().execute(sql`
     WITH ql AS (
       SELECT coalesce(array_agg(lexeme), '{}') AS lx
-      FROM unnest(to_tsvector('russian', ${q}))
+      FROM unnest(to_tsvector(${config}::regconfig, ${q}))
       WHERE lexeme <> ALL (${generic}::text[])
     ),
     scored AS (
@@ -52,6 +89,7 @@ export async function searchKb(query: string, limit = 5): Promise<KbCandidate[]>
         ql.lx AS qlx,
         array(SELECT x FROM unnest(tsvector_to_array(k.search)) x WHERE x <> ALL (${generic}::text[])) AS elx
       FROM kb_entries k, ql
+      WHERE k.locale = ${lang}
     ),
     cov AS (
       SELECT *,

@@ -1,15 +1,17 @@
+import { getDict, type Lang } from "@/i18n";
 import type { SiteContent } from "@/lib/types";
 import { LineReveal } from "./LineReveal";
 
-export function OrderSteps({ steps }: { steps: SiteContent["steps"] }) {
+export function OrderSteps({ lang, steps }: { lang: Lang; steps: SiteContent["steps"] }) {
+  const t = getDict(lang);
   return (
     <section id="order" aria-labelledby="order-title" className="py-24 md:py-32">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
         <div>
           <div className="md:sticky md:top-28">
-            <p className="t-eyebrow">Заказ</p>
+            <p className="t-eyebrow">{t.order.eyebrow}</p>
             <LineReveal id="order-title" className="t-h2 mt-3 max-w-[14ch]">
-              Как заказать
+              {t.order.title}
             </LineReveal>
           </div>
         </div>

@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Product, ProductCategory } from "@/lib/types";
+import { DEFAULT_LANG, isLang, type Lang } from "@/i18n/config";
+import { LangProvider } from "@/i18n/client";
 import { AssistantScreen } from "./AssistantScreen";
 import { CatalogScreen } from "./CatalogScreen";
 import { LeadScreen } from "./LeadScreen";
@@ -17,8 +19,64 @@ type Screen =
   | { name: "lead"; id: number | null; length: string | null }
   | { name: "assistant" };
 
-export function MiniApp({ products, phone }: { products: Product[]; phone: string }) {
+const LANG_KEY = "osstem-tg-lang";
+
+/** Telegram puts the user (with language_code) into the URL hash as tgWebAppData. */
+function telegramLanguage(webApp: ReturnType<typeof useTelegram>["webApp"]): string | undefined {
+  const fromSdk = webApp?.initDataUnsafe?.user?.language_code;
+  if (fromSdk) return fromSdk;
+  try {
+    const data = new URLSearchParams(window.location.hash.slice(1)).get("tgWebAppData");
+    const user = data ? new URLSearchParams(data).get("user") : null;
+    return user ? (JSON.parse(user) as { language_code?: string }).language_code : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** ?lang= (link from the site) > the visitor's own choice > Telegram's language > browser > Russian. */
+function detectLang(webApp: ReturnType<typeof useTelegram>["webApp"]): Lang {
+  const candidates: (string | null | undefined)[] = [new URLSearchParams(window.location.search).get("lang")];
+  try {
+    candidates.push(window.localStorage.getItem(LANG_KEY));
+  } catch {
+    // storage unavailable
+  }
+  candidates.push(telegramLanguage(webApp), navigator.language);
+  for (const c of candidates) {
+    const base = c?.toLowerCase().split("-")[0];
+    if (isLang(base)) return base;
+  }
+  return DEFAULT_LANG;
+}
+
+type Props = { catalogs: Record<Lang, Product[]>; phone: string };
+
+export function MiniApp({ catalogs, phone }: Props) {
   const { webApp, initData, inTelegram } = useTelegram();
+  const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
+  const products = catalogs[lang];
+  const chosen = useRef(false);
+
+  useEffect(() => {
+    if (chosen.current) return;
+    // Language is only known in the browser (URL, storage, Telegram).
+    setLang(detectLang(webApp));
+  }, [webApp]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "uz" ? "uz-Latn" : lang;
+  }, [lang]);
+
+  const chooseLang = useCallback((l: Lang) => {
+    chosen.current = true;
+    setLang(l);
+    try {
+      window.localStorage.setItem(LANG_KEY, l);
+    } catch {
+      // storage unavailable
+    }
+  }, []);
   const reduce = useReducedMotion();
   const [stack, setStack] = useState<Screen[]>([{ name: "catalog" }]);
   const [tab, setTab] = useState<ProductCategory>("implant");
@@ -70,6 +128,10 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
         onOpen={(p) => push({ name: "product", id: p.id })}
         onLead={() => push({ name: "lead", id: null, length: null })}
         onAssistant={() => push({ name: "assistant" })}
+        onLang={(l) => {
+          webApp?.HapticFeedback?.selectionChanged();
+          chooseLang(l);
+        }}
       />
     );
   } else if (screen.name === "product") {
@@ -125,18 +187,20 @@ export function MiniApp({ products, phone }: { products: Product[]; phone: strin
   const key = `${screen.name}-${depth}`;
 
   return (
-    <div className="tg-app mx-auto max-w-[560px]">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.main
-          key={key}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, x: -16 }}
-          transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-        >
-          {content}
-        </motion.main>
-      </AnimatePresence>
-    </div>
+    <LangProvider lang={lang}>
+      <div className="tg-app mx-auto max-w-[560px]">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.main
+            key={key}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, x: -16 }}
+            transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            {content}
+          </motion.main>
+        </AnimatePresence>
+      </div>
+    </LangProvider>
   );
 }

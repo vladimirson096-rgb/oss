@@ -1,22 +1,28 @@
 import { z } from "zod";
+import { getDict, toLang } from "@/i18n";
 import { answerQuestion, logExchange } from "@/lib/assistant/assistant";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { verifyInitData } from "@/lib/telegram";
 
-const bodySchema = z.object({
-  sessionId: z.string().min(6).max(64),
-  message: z.string().trim().min(2, "Вопрос слишком короткий.").max(500, "Вопрос длиннее 500 символов."),
-  channel: z.enum(["web", "telegram"]).default("web"),
-  initData: z.string().max(4096).optional(),
-});
+function bodySchema(t: ReturnType<typeof getDict>) {
+  return z.object({
+    sessionId: z.string().min(6).max(64),
+    message: z.string().trim().min(2, t.api.tooShort).max(500, t.api.tooLong),
+    channel: z.enum(["web", "telegram"]).default("web"),
+    initData: z.string().max(4096).optional(),
+  });
+}
 
 export async function POST(req: Request) {
+  const raw = (await req.json().catch(() => null)) as { lang?: unknown } | null;
+  const lang = toLang(raw?.lang);
+  const t = getDict(lang);
   if (!rateLimit(`assistant:${clientIp(req)}`, 20, 60_000)) {
-    return Response.json({ error: "Слишком много вопросов подряд. Подождите минуту." }, { status: 429 });
+    return Response.json({ error: t.api.tooManyQuestions }, { status: 429 });
   }
-  const parsed = bodySchema.safeParse(await req.json().catch(() => null));
+  const parsed = bodySchema(t).safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: parsed.error.issues[0]?.message ?? "Неверный запрос." }, { status: 400 });
+    return Response.json({ error: parsed.error.issues[0]?.message ?? t.api.badRequest }, { status: 400 });
   }
   const { sessionId, message, initData } = parsed.data;
 
@@ -27,7 +33,7 @@ export async function POST(req: Request) {
     if (user) channel = "telegram";
   }
 
-  const reply = await answerQuestion(message);
+  const reply = await answerQuestion(message, lang);
   await logExchange({ sessionId, question: message, reply, channel }).catch((e) =>
     console.error("[assistant] log failed:", e),
   );

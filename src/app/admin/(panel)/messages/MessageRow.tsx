@@ -13,6 +13,7 @@ type Msg = {
   source: "kb" | "ai" | "fallback";
   kbEntryId: number | null;
   channel: "web" | "telegram";
+  locale?: string;
   createdAt: string;
 };
 
@@ -36,6 +37,7 @@ export function MessageRow({ m }: { m: Msg }) {
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <Badge tone={SOURCE[m.source].tone}>{SOURCE[m.source].label}</Badge>
         <Badge tone="muted">{m.channel === "telegram" ? "Telegram" : "Сайт"}</Badge>
+        {m.locale && m.locale !== "ru" && <Badge tone="muted">{m.locale.toUpperCase()}</Badge>}
         <span className="text-titanium">{formatDateTime(m.createdAt)}</span>
         <span className="text-titanium">сессия {m.sessionId.slice(0, 8)}</span>
       </div>

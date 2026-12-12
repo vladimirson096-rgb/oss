@@ -3,17 +3,19 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { formatUzPhone, telHref, telegramBotLink } from "@/lib/format";
+import { useDict } from "@/i18n/client";
+import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { TelegramIcon } from "./TelegramIcon";
 
-const NAV = [
-  { href: "#catalog", label: "Каталог" },
-  { href: "#order", label: "Как заказать" },
-  { href: "#faq", label: "Вопросы" },
-  { href: "#contact", label: "Контакты" },
-];
-
 export function Header({ phone, telegram }: { phone: string; telegram: string }) {
+  const t = useDict();
+  const NAV = [
+    { href: "#catalog", label: t.nav.catalog },
+    { href: "#order", label: t.nav.order },
+    { href: "#faq", label: t.nav.faq },
+    { href: "#contact", label: t.nav.contact },
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Over the video hero the header is transparent with white text.
@@ -34,10 +36,10 @@ export function Header({ phone, telegram }: { phone: string; telegram: string })
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 px-5 md:px-8">
-        <a href="#top" aria-label="Osstem Tashkent, на главную">
+        <a href="#top" aria-label={t.nav.home}>
           <Logo tone={scrolled || open ? "dark" : "light"} />
         </a>
-        <nav aria-label="Основная навигация" className="hidden md:block">
+        <nav aria-label={t.nav.main} className="hidden md:block">
           <ul className="flex gap-7 text-[15px]">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -48,9 +50,12 @@ export function Header({ phone, telegram }: { phone: string; telegram: string })
             ))}
           </ul>
         </nav>
-        <a href={telHref(phone)} className="tabular hidden font-semibold whitespace-nowrap lg:block">
-          {formatUzPhone(phone)}
-        </a>
+        <div className="hidden items-center gap-4 md:flex">
+          <LangSwitch />
+          <a href={telHref(phone)} className="tabular hidden font-semibold whitespace-nowrap xl:block">
+            {formatUzPhone(phone)}
+          </a>
+        </div>
         <a
           href={telegramBotLink(telegram, "header")}
           target="_blank"
@@ -67,7 +72,7 @@ export function Header({ phone, telegram }: { phone: string; telegram: string })
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="sr-only">{open ? "Закрыть меню" : "Открыть меню"}</span>
+          <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
             <motion.path
               d="M4 8 H22"
@@ -91,7 +96,7 @@ export function Header({ phone, telegram }: { phone: string; telegram: string })
         {open && (
           <motion.nav
             id="mobile-menu"
-            aria-label="Мобильная навигация"
+            aria-label={t.nav.mobile}
             className="border-ink/10 text-ink border-t bg-white md:hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -114,8 +119,11 @@ export function Header({ phone, telegram }: { phone: string; telegram: string })
                   className="text-brand flex items-center gap-2 py-3 font-semibold"
                 >
                   <TelegramIcon className="h-5 w-5" />
-                  Каталог в Telegram
+                  {t.nav.tgCatalog}
                 </a>
+              </li>
+              <li className="py-2">
+                <LangSwitch />
               </li>
               <li>
                 <a href={telHref(phone)} className="tabular text-ink-soft block py-3">

@@ -62,6 +62,7 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin/leads">
                   <Badge tone={lead.channel === "telegram" ? "cobalt" : "muted"}>
                     {lead.channel === "telegram" ? "Mini App" : "Сайт"}
                   </Badge>
+                  {lead.locale !== "ru" && <Badge tone="muted">{lead.locale.toUpperCase()}</Badge>}
                   {!lead.telegramSent && <Badge tone="danger">Не ушла в Telegram</Badge>}
                 </p>
                 {productName && <p className="text-ink-soft mt-1 text-sm">Товар: {productName}</p>}

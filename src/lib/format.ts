@@ -1,10 +1,17 @@
 const NBSP = " ";
 
-/** 12500000 -> "12 500 000 сум" with non-breaking spaces. */
-export function formatUzs(amount: number): string {
+const CURRENCY: Record<string, string> = { ru: "сум", uz: "soʻm" };
+
+/** 12500000 -> "12 500 000" with non-breaking spaces. */
+export function formatAmount(amount: number): string {
   const n = Math.round(Math.abs(amount));
   const grouped = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
-  return `${amount < 0 ? "-" : ""}${grouped}${NBSP}сум`;
+  return `${amount < 0 ? "-" : ""}${grouped}`;
+}
+
+/** 12500000 -> "12 500 000 сум" ("soʻm") with non-breaking spaces. */
+export function formatUzs(amount: number, lang: string = "ru"): string {
+  return `${formatAmount(amount)}${NBSP}${CURRENCY[lang] ?? CURRENCY.ru}`;
 }
 
 /** Mobile operators plus regional landline codes (71 Tashkent, 66 Samarkand, ...). */

@@ -5,15 +5,18 @@ import { saveContent } from "../../actions";
 import { Field, Notice, SubmitButton, inputCls } from "@/components/admin/ui";
 import { formatUzPhone } from "@/lib/format";
 import type { SiteContent } from "@/lib/types";
+import type { Lang } from "@/i18n/config";
 
-export function ContentForm({ c }: { c: SiteContent }) {
+export function ContentForm({ c, lang }: { c: SiteContent; lang: Lang }) {
+  const shared = lang === "ru";
   const [state, action] = useActionState(saveContent, null);
   const steps = [...c.steps, ...Array(Math.max(0, 4 - c.steps.length)).fill({ title: "", text: "" })].slice(
     0,
     4,
   );
   return (
-    <form action={action} className="grid max-w-[860px] gap-10">
+    <form action={action} className="grid max-w-[860px] gap-10" lang={lang === "uz" ? "uz-Latn" : lang}>
+      <input type="hidden" name="lang" value={lang} />
       <fieldset className="grid gap-4">
         <legend className="t-h3 mb-2">Первый экран</legend>
         <Field label="Заголовок">
@@ -29,20 +32,29 @@ export function ContentForm({ c }: { c: SiteContent }) {
 
       <fieldset className="grid gap-4 md:grid-cols-2">
         <legend className="t-h3 mb-2">Контакты</legend>
-        <Field label="Телефон">
-          <input
-            className={`${inputCls} tabular`}
-            name="phone"
-            defaultValue={formatUzPhone(c.phone)}
-            required
-          />
-        </Field>
-        <Field label="Telegram, без @">
-          <input className={inputCls} name="telegram" defaultValue={c.telegram} required />
-        </Field>
-        <Field label="Email">
-          <input className={inputCls} name="email" type="email" defaultValue={c.email} required />
-        </Field>
+        {shared ? (
+          <>
+            <Field label="Телефон">
+              <input
+                className={`${inputCls} tabular`}
+                name="phone"
+                defaultValue={formatUzPhone(c.phone)}
+                required
+              />
+            </Field>
+            <Field label="Telegram, без @">
+              <input className={inputCls} name="telegram" defaultValue={c.telegram} required />
+            </Field>
+            <Field label="Email">
+              <input className={inputCls} name="email" type="email" defaultValue={c.email} required />
+            </Field>
+          </>
+        ) : (
+          <p className="text-ink-soft text-sm md:col-span-2">
+            Телефон {formatUzPhone(c.phone)}, Telegram @{c.telegram} и {c.email} общие для всех языков, их
+            меняют на вкладке RU.
+          </p>
+        )}
         <Field label="Часы работы">
           <input className={inputCls} name="hours" defaultValue={c.hours} required />
         </Field>

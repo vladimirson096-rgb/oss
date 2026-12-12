@@ -2,11 +2,12 @@ import { after } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { answerQuestion, logExchange } from "@/lib/assistant/assistant";
 import { tgApi } from "@/lib/telegram";
+import { getDict, isLang, type Lang } from "@/i18n";
 
 type Update = {
   message?: {
     chat: { id: number; type: string };
-    from?: { id: number; first_name?: string };
+    from?: { id: number; first_name?: string; language_code?: string };
     text?: string;
   };
 };
@@ -18,10 +19,16 @@ function secretOk(req: Request) {
   return timingSafeEqual(Buffer.from(got), Buffer.from(expected));
 }
 
-function miniAppButton() {
+function miniAppButton(lang: Lang) {
   const site = process.env.NEXT_PUBLIC_SITE_URL;
   if (!site?.startsWith("https://")) return undefined;
-  return { inline_keyboard: [[{ text: "Открыть каталог", web_app: { url: `${site}/tg` } }]] };
+  return { inline_keyboard: [[{ text: getDict(lang).bot.openCatalog, web_app: { url: `${site}/tg` } }]] };
+}
+
+/** The Telegram app language, if we support it; Russian otherwise. */
+function userLang(code?: string): Lang {
+  const base = code?.toLowerCase().split("-")[0];
+  return isLang(base) ? base : "ru";
 }
 
 async function handle(update: Update) {
@@ -29,14 +36,13 @@ async function handle(update: Update) {
   if (!msg?.text) return;
   const chatId = msg.chat.id;
   const text = msg.text.trim();
+  const lang = userLang(msg.from?.language_code);
 
   if (text.startsWith("/start")) {
     await tgApi("sendMessage", {
       chat_id: chatId,
-      text:
-        "Здравствуйте! Это представительство Osstem Implant в Ташкенте: импланты, инструменты и оборудование со склада.\n\n" +
-        "Откройте каталог кнопкой ниже или задайте вопрос прямо здесь, ассистент ответит.",
-      reply_markup: miniAppButton(),
+      text: getDict(lang).bot.start,
+      reply_markup: miniAppButton(lang),
     });
     return;
   }
@@ -49,9 +55,13 @@ async function handle(update: Update) {
 
   await tgApi("sendChatAction", { chat_id: chatId, action: "typing" }).catch(() => {});
   const question = text.slice(0, 500);
-  const reply = await answerQuestion(question);
+  const reply = await answerQuestion(question, lang);
   await logExchange({ sessionId: `tg-${chatId}`, question, reply, channel: "telegram" });
-  await tgApi("sendMessage", { chat_id: chatId, text: reply.answer, reply_markup: miniAppButton() });
+  await tgApi("sendMessage", {
+    chat_id: chatId,
+    text: reply.answer,
+    reply_markup: miniAppButton(reply.lang),
+  });
 }
 
 export async function POST(req: Request) {

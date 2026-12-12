@@ -10,6 +10,7 @@ export type KbValues = {
   answer: string;
   status: "verified" | "unverified";
   showInFaq: boolean;
+  locale?: "ru" | "uz";
 };
 
 export function KbForm({ initial, onDone }: { initial?: KbValues; onDone?: () => void }) {
@@ -35,6 +36,17 @@ export function KbForm({ initial, onDone }: { initial?: KbValues; onDone?: () =>
         <label className="flex items-center gap-2">
           <input type="checkbox" name="showInFaq" defaultChecked={initial?.showInFaq} />
           Показывать в FAQ на сайте
+        </label>
+        <label className="flex items-center gap-2">
+          <span className="text-ink-soft">Язык</span>
+          <select
+            name="locale"
+            defaultValue={initial?.locale ?? "ru"}
+            className="border-ink/20 rounded-full border bg-white px-3 py-1"
+          >
+            <option value="ru">Русский</option>
+            <option value="uz">Oʻzbekcha</option>
+          </select>
         </label>
         <label className="flex items-center gap-2">
           <span className="text-ink-soft">Статус</span>

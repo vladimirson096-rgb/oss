@@ -1,21 +1,25 @@
-import { formatUzs } from "@/lib/format";
+"use client";
 
-/** "1 150 000" set large, "сум" small, as in the Sleek design. */
+import { formatAmount } from "@/lib/format";
+import { useDict } from "@/i18n/client";
+
+/** "1 150 000" set large, the currency small, as in the Sleek design. */
 export function Price({ value, className = "" }: { value: number; className?: string }) {
-  const number = formatUzs(value).replace(/ сум$/, "");
+  const t = useDict();
   return (
     <span className={`whitespace-nowrap ${className}`}>
-      <span className="price">{number}</span>
-      <span className="price-unit">сум</span>
+      <span className="price">{formatAmount(value)}</span>
+      <span className="price-unit">{t.currency}</span>
     </span>
   );
 }
 
 export function Stock({ inStock }: { inStock: boolean }) {
+  const t = useDict();
   return (
     <span className="stock">
       <span className={inStock ? "stock-dot" : "stock-ring"} aria-hidden />
-      {inStock ? "В наличии" : "Под заказ, 2–3 недели"}
+      {inStock ? t.catalog.inStock : t.catalog.onOrder}
     </span>
   );
 }

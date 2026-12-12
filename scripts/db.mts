@@ -92,16 +92,24 @@ async function migrate() {
   }
 }
 
+const SHARED = ["phone", "telegram", "email"];
+
+/** Idempotent: fills only what is missing, so it doubles as the i18n backfill for a live DB. */
 async function seed() {
-  await client.query(
-    `INSERT INTO site_content (key, value) VALUES ('main', $1)
-     ON CONFLICT (key) DO NOTHING`,
-    [JSON.stringify(seedContent)],
-  );
+  for (const [lang, content] of Object.entries(seedContent)) {
+    const value =
+      lang === "ru"
+        ? content
+        : Object.fromEntries(Object.entries(content).filter(([k]) => !SHARED.includes(k)));
+    await client.query(`INSERT INTO site_content (key, value) VALUES ($1, $2) ON CONFLICT (key) DO NOTHING`, [
+      lang === "ru" ? "main" : `main.${lang}`,
+      JSON.stringify(value),
+    ]);
+  }
   for (const p of seedProducts) {
     await client.query(
-      `INSERT INTO products (slug, category, name, brand, description, specs, price_uzs, diameter_mm, in_stock, sort)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (slug) DO NOTHING`,
+      `INSERT INTO products (slug, category, name, brand, description, specs, price_uzs, diameter_mm, in_stock, sort, i18n)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (slug) DO NOTHING`,
       [
         p.slug,
         p.category,
@@ -113,15 +121,24 @@ async function seed() {
         p.diameterMm,
         p.inStock,
         p.sort,
+        JSON.stringify(p.i18n),
       ],
     );
+    await client.query(`UPDATE products SET i18n = $1 WHERE slug = $2 AND i18n::text = '{}'`, [
+      JSON.stringify(p.i18n),
+      p.slug,
+    ]);
   }
-  const { rows } = await client.query<{ n: string }>("SELECT count(*)::text AS n FROM kb_entries");
-  if (rows[0].n === "0") {
-    for (const k of seedKb) {
+  for (const [lang, entries] of Object.entries(seedKb)) {
+    const { rows } = await client.query<{ n: string }>(
+      "SELECT count(*)::text AS n FROM kb_entries WHERE locale = $1",
+      [lang],
+    );
+    if (rows[0].n !== "0") continue;
+    for (const k of entries) {
       await client.query(
-        "INSERT INTO kb_entries (question, answer, source, status, show_in_faq) VALUES ($1,$2,'admin','verified',$3)",
-        [k.question, k.answer, k.showInFaq],
+        "INSERT INTO kb_entries (question, answer, source, status, show_in_faq, locale) VALUES ($1,$2,'admin','verified',$3,$4)",
+        [k.question, k.answer, k.showInFaq, lang],
       );
     }
   }

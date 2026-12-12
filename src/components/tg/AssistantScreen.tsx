@@ -4,16 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { AssistantSource } from "@/lib/types";
 import { IconBack, IconSend } from "./icons";
+import { useDict, useLang } from "@/i18n/client";
 
 type Msg = { id: string; role: "user" | "assistant"; text: string; source?: AssistantSource };
 
-const SUGGESTIONS = [
-  "Сколько стоит имплант 4.0?",
-  "Какие импланты есть на складе?",
-  "Как работает доставка по Узбекистану?",
-  "Какая гарантия на импланты?",
-];
-const KEY = "osstem-tg-assistant";
+const STORAGE = "osstem-tg-assistant";
 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
@@ -26,6 +21,10 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const t = useDict();
+  const lang = useLang();
+  const KEY = `${STORAGE}-${lang}`;
+  const SUGGESTIONS = t.assistant.suggestionsTg;
 
   useEffect(() => {
     let state = { sessionId: uid(), messages: [] as Msg[] };
@@ -38,7 +37,7 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from sessionStorage once
     setSessionId(state.sessionId);
     setMessages(state.messages);
-  }, []);
+  }, [KEY]);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -48,7 +47,7 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
       // ignore
     }
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, sessionId, busy]);
+  }, [messages, sessionId, busy, KEY]);
 
   async function ask(text: string) {
     const q = text.trim();
@@ -66,6 +65,7 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
           message: q,
           channel: inTelegram ? "telegram" : "web",
           initData: inTelegram ? initData : undefined,
+          lang,
         }),
       });
       const d = (await res.json().catch(() => null)) as {
@@ -73,10 +73,10 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
         source?: AssistantSource;
         error?: string;
       } | null;
-      if (!res.ok || !d?.answer) throw new Error(d?.error ?? "Ассистент не ответил.");
+      if (!res.ok || !d?.answer) throw new Error(d?.error ?? t.assistant.noAnswer);
       setMessages((m) => [...m, { id: uid(), role: "assistant", text: d.answer!, source: d.source }]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Ассистент не ответил.");
+      setError(e instanceof Error ? e.message : t.assistant.noAnswer);
     } finally {
       setBusy(false);
     }
@@ -91,13 +91,13 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
               type="button"
               onClick={onBack}
               className="flex h-12 w-12 items-center justify-center"
-              aria-label="Назад"
+              aria-label={t.tg.back}
             >
               <IconBack />
             </button>
           )}
           <h1 className={`heading text-[22px] font-extrabold tracking-[-0.02em] ${showBack ? "" : "pl-2"}`}>
-            AI-ассистент
+            {t.assistant.short}
           </h1>
         </div>
         <span className="wordmark muted pr-2 text-[14px]">OSSTEM</span>
@@ -105,9 +105,7 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
 
       <section className="px-4 pb-4">
         <div className="group p-4">
-          <p className="text-[15px] leading-relaxed">
-            Отвечаю на вопросы о каталоге, ценах, доставке и гарантии
-          </p>
+          <p className="text-[15px] leading-relaxed">{t.assistant.introShort}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
               <button key={s} type="button" className="chip" onClick={() => ask(s)} disabled={busy}>
@@ -146,16 +144,14 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
                   {m.text}
                 </div>
                 {m.source === "ai" && (
-                  <p className="muted mt-1.5 px-1 text-[12px] leading-snug">
-                    Ответ сгенерирован AI. Цены и наличие подтвердит менеджер
-                  </p>
+                  <p className="muted mt-1.5 px-1 text-[12px] leading-snug">{t.assistant.aiNote}</p>
                 )}
               </motion.div>
             ),
           )}
         </AnimatePresence>
         {busy && (
-          <div className="bubble-ai flex w-fit gap-1.5 px-4 py-3.5" aria-label="Ассистент печатает">
+          <div className="bubble-ai flex w-fit gap-1.5 px-4 py-3.5" aria-label={t.assistant.typing}>
             {[0, 1, 2].map((i) => (
               <motion.span
                 key={i}
@@ -168,7 +164,7 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
         )}
         {error && (
           <p role="alert" className="text-[13px] text-[#e3051b]">
-            {error} Попробуйте ещё раз.
+            {error} {t.lead.retry}
           </p>
         )}
         <div ref={endRef} />
@@ -183,12 +179,12 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
           }}
         >
           <label htmlFor="tg-ask" className="sr-only">
-            Ваш вопрос
+            {t.assistant.yourQuestion}
           </label>
           <input
             id="tg-ask"
             className="field flex-1"
-            placeholder="Спросите о позиции или цене"
+            placeholder={t.assistant.placeholderTg}
             maxLength={500}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -197,7 +193,7 @@ export function AssistantScreen({ initData, inTelegram, showBack, onBack }: Prop
             type="submit"
             disabled={busy || input.trim().length < 2}
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[#e3051b] text-white disabled:opacity-50"
-            aria-label="Отправить"
+            aria-label={t.assistant.send}
           >
             <IconSend />
           </button>

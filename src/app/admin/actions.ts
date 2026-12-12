@@ -5,10 +5,11 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { createSession, destroySession, passwordMatches, requireAdmin } from "@/lib/auth";
-import { TAGS } from "@/lib/data";
+import { TAGS, contentKey } from "@/lib/data";
+import { DEFAULT_LANG, toLang } from "@/i18n/config";
 import { db, schema } from "@/lib/db/client";
 import { normalizeUzPhone } from "@/lib/format";
-import type { SiteContent } from "@/lib/types";
+import type { ProductI18n, SiteContent } from "@/lib/types";
 
 export type ActionState = { ok: boolean; message: string } | null;
 
@@ -35,6 +36,14 @@ export async function logout() {
 
 // ---------- Content ----------
 
+const translatedContentSchema = z.object({
+  heroTitle: z.string().trim().min(5, "Заголовок слишком короткий.").max(120),
+  heroLead: z.string().trim().min(10, "Подзаголовок слишком короткий.").max(400),
+  heroNote: z.string().trim().max(120),
+  address: z.string().trim().min(5).max(200),
+  hours: z.string().trim().min(3).max(80),
+});
+
 const contentSchema = z.object({
   heroTitle: z.string().trim().min(5, "Заголовок слишком короткий.").max(120),
   heroLead: z.string().trim().min(10, "Подзаголовок слишком короткий.").max(400),
@@ -49,25 +58,38 @@ const contentSchema = z.object({
   hours: z.string().trim().min(3).max(80),
 });
 
+/** Russian ("main") carries the shared phone, Telegram and email; "main.uz" / "main.en" only the texts. */
 export async function saveContent(_: ActionState, form: FormData): Promise<ActionState> {
   await requireAdmin();
-  const parsed = contentSchema.safeParse(Object.fromEntries(form));
-  if (!parsed.success) return fail(firstIssue(parsed.error));
+  const lang = toLang(form.get("lang"));
+  const steps = readSteps(form);
+  let value: Partial<SiteContent>;
+  if (lang === DEFAULT_LANG) {
+    const parsed = contentSchema.safeParse(Object.fromEntries(form));
+    if (!parsed.success) return fail(firstIssue(parsed.error));
+    value = { ...parsed.data, phone: normalizeUzPhone(parsed.data.phone)!, steps };
+  } else {
+    const parsed = translatedContentSchema.safeParse(Object.fromEntries(form));
+    if (!parsed.success) return fail(firstIssue(parsed.error));
+    value = { ...parsed.data, steps };
+  }
 
+  await db()
+    .insert(schema.siteContent)
+    .values({ key: contentKey(lang), value })
+    .onConflictDoUpdate({ target: schema.siteContent.key, set: { value, updatedAt: new Date() } });
+  updateTag(TAGS.content);
+  return ok(`Контент (${lang.toUpperCase()}) сохранён и опубликован.`);
+}
+
+function readSteps(form: FormData): SiteContent["steps"] {
   const steps: SiteContent["steps"] = [];
   for (let i = 0; i < 4; i++) {
     const title = String(form.get(`step${i}Title`) ?? "").trim();
     const text = String(form.get(`step${i}Text`) ?? "").trim();
     if (title && text) steps.push({ title, text });
   }
-  const value: SiteContent = { ...parsed.data, phone: normalizeUzPhone(parsed.data.phone)!, steps };
-
-  await db()
-    .insert(schema.siteContent)
-    .values({ key: "main", value })
-    .onConflictDoUpdate({ target: schema.siteContent.key, set: { value, updatedAt: new Date() } });
-  updateTag(TAGS.content);
-  return ok("Контент сохранён и опубликован.");
+  return steps;
 }
 
 // ---------- Products ----------
@@ -108,6 +130,27 @@ function parseSpecs(raw: string): Record<string, string> {
   return out;
 }
 
+/** name_uz, description_uz, specs_uz ... Empty fields are dropped, so the site falls back to Russian. */
+function readTranslations(form: FormData): ProductI18n {
+  const out: ProductI18n = {};
+  for (const lang of ["uz"] as const) {
+    const name = String(form.get(`name_${lang}`) ?? "")
+      .trim()
+      .slice(0, 120);
+    const description = String(form.get(`description_${lang}`) ?? "")
+      .trim()
+      .slice(0, 600);
+    const specs = parseSpecs(String(form.get(`specs_${lang}`) ?? ""));
+    const t = {
+      ...(name ? { name } : {}),
+      ...(description ? { description } : {}),
+      ...(Object.keys(specs).length ? { specs } : {}),
+    };
+    if (Object.keys(t).length) out[lang] = t;
+  }
+  return out;
+}
+
 export async function saveProduct(_: ActionState, form: FormData): Promise<ActionState> {
   await requireAdmin();
   const raw = Object.fromEntries(form);
@@ -117,7 +160,7 @@ export async function saveProduct(_: ActionState, form: FormData): Promise<Actio
   const parsed = productSchema.safeParse(raw);
   if (!parsed.success) return fail(firstIssue(parsed.error));
   const { id, specs, ...rest } = parsed.data;
-  const values = { ...rest, specs: parseSpecs(specs) };
+  const values = { ...rest, specs: parseSpecs(specs), i18n: readTranslations(form) };
 
   try {
     if (id) {
@@ -151,6 +194,7 @@ const kbSchema = z.object({
   question: z.string().trim().min(3, "Вопрос слишком короткий.").max(500),
   answer: z.string().trim().min(2, "Ответ пустой.").max(4000),
   status: z.enum(["verified", "unverified"]),
+  locale: z.enum(["ru", "uz"]).default("ru"),
   showInFaq: z.preprocess((v) => v === "on" || v === "true", z.boolean()),
 });
 

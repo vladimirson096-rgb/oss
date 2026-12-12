@@ -1,5 +1,9 @@
 export type ProductCategory = "implant" | "instrument" | "equipment";
 
+/** Translations of the editable product texts. Russian is the base row; missing fields fall back to it. */
+export type ProductTranslation = { name?: string; description?: string; specs?: Record<string, string> };
+export type ProductI18n = Partial<Record<"uz", ProductTranslation>>;
+
 export type Product = {
   id: number;
   slug: string;
@@ -14,6 +18,18 @@ export type Product = {
   sort: number;
 };
 
+/** Spec keys differ per language; these are the names a key may have. */
+const SPEC_ALIASES = {
+  lengths: ["Длины", "Длина", "Uzunliklar", "Uzunlik", "Lengths", "Length"],
+  surface: ["Поверхность", "Sirt", "Surface"],
+  material: ["Материал", "Material"],
+} as const;
+
+export function spec(p: Pick<Product, "specs">, key: keyof typeof SPEC_ALIASES): string | undefined {
+  for (const k of SPEC_ALIASES[key]) if (p.specs[k]) return p.specs[k];
+  return undefined;
+}
+
 export type SiteContent = {
   heroTitle: string;
   heroLead: string;
@@ -25,6 +41,9 @@ export type SiteContent = {
   hours: string;
   steps: { title: string; text: string }[];
 };
+
+/** Same in every language, edited once on the Russian tab. */
+export const SHARED_CONTENT_KEYS = ["phone", "telegram", "email"] as const;
 
 export type FaqItem = { id: number; question: string; answer: string };
 

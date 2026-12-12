@@ -11,6 +11,8 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
+import type { Lang } from "@/i18n/config";
+import type { ProductI18n } from "@/lib/types";
 
 // Mirrors db/migrations/*.sql. Migrations are hand-written SQL (tsvector, pg_trgm).
 
@@ -41,6 +43,7 @@ export const products = pgTable("products", {
   diameterMm: numeric("diameter_mm", { precision: 3, scale: 1, mode: "number" }),
   inStock: boolean("in_stock").notNull().default(true),
   sort: integer("sort").notNull().default(0),
+  i18n: json("i18n").$type<ProductI18n>().notNull().default({}),
   createdAt: ts("created_at"),
   updatedAt: ts("updated_at"),
 });
@@ -53,6 +56,7 @@ export const kbEntries = pgTable("kb_entries", {
   status: kbStatus("status").notNull().default("verified"),
   showInFaq: boolean("show_in_faq").notNull().default(false),
   hits: integer("hits").notNull().default(0),
+  locale: text("locale").$type<Lang>().notNull().default("ru"),
   createdAt: ts("created_at"),
   updatedAt: ts("updated_at"),
 });
@@ -65,6 +69,7 @@ export const chatMessages = pgTable("chat_messages", {
   source: answerSource("source").notNull(),
   kbEntryId: integer("kb_entry_id").references(() => kbEntries.id, { onDelete: "set null" }),
   channel: channel("channel").notNull().default("web"),
+  locale: text("locale").$type<Lang>().notNull().default("ru"),
   createdAt: ts("created_at"),
   updatedAt: ts("updated_at"),
 });
@@ -79,5 +84,6 @@ export const leads = pgTable("leads", {
   telegramUser: text("telegram_user"),
   status: leadStatus("status").notNull().default("new"),
   telegramSent: boolean("telegram_sent").notNull().default(false),
+  locale: text("locale").$type<Lang>().notNull().default("ru"),
   createdAt: ts("created_at"),
 });

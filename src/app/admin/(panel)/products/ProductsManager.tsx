@@ -4,22 +4,26 @@ import { useActionState, useEffect, useState } from "react";
 import { deleteProduct, saveProduct } from "../../actions";
 import { Badge, Collapse, DeleteButton, Field, Notice, SubmitButton, inputCls } from "@/components/admin/ui";
 import { formatUzs } from "@/lib/format";
-import { CATEGORY_LABEL, diameterColor, type Product } from "@/lib/types";
+import { CATEGORY_LABEL, diameterColor } from "@/lib/types";
+import type { AdminProduct } from "@/lib/admin-data";
 
-function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
+const specsText = (specs?: Record<string, string>) =>
+  specs
+    ? Object.entries(specs)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join("\n")
+    : "";
+
+function ProductForm({ p, onDone }: { p?: AdminProduct; onDone: () => void }) {
   const [state, action] = useActionState(saveProduct, null);
   useEffect(() => {
     if (state?.ok) onDone();
   }, [state, onDone]);
-  const specs = p
-    ? Object.entries(p.specs)
-        .map(([k, v]) => `${k}: ${v}`)
-        .join("\n")
-    : "";
+  const specs = specsText(p?.specs);
   return (
     <form action={action} className="grid gap-4 py-4 md:grid-cols-2">
       {p && <input type="hidden" name="id" value={p.id} />}
-      <Field label="Название">
+      <Field label="Название, RU">
         <input className={inputCls} name="name" defaultValue={p?.name} required />
       </Field>
       <Field label="Slug" hint="Латиница и дефис, используется в заявках">
@@ -61,15 +65,46 @@ function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
         <input type="checkbox" name="inStock" defaultChecked={p?.inStock ?? true} /> В наличии
       </label>
       <div className="md:col-span-2">
-        <Field label="Описание">
+        <Field label="Описание, RU">
           <textarea className={`${inputCls} min-h-20`} name="description" defaultValue={p?.description} />
         </Field>
       </div>
       <div className="md:col-span-2">
-        <Field label="Характеристики" hint="По одной на строку: Название: значение">
+        <Field label="Характеристики, RU" hint="По одной на строку: Название: значение">
           <textarea className={`${inputCls} min-h-28 font-mono text-sm`} name="specs" defaultValue={specs} />
         </Field>
       </div>
+      {(["uz"] as const).map((l) => (
+        <fieldset
+          key={l}
+          className="grid gap-3 md:col-span-2 md:grid-cols-2"
+          lang={l === "uz" ? "uz-Latn" : l}
+        >
+          <legend className="mb-1 text-sm font-semibold">
+            Перевод {l.toUpperCase()}{" "}
+            <span className="text-ink-soft font-normal">· пустое поле берётся из русского</span>
+          </legend>
+          <Field label={`Название, ${l.toUpperCase()}`}>
+            <input className={inputCls} name={`name_${l}`} defaultValue={p?.i18n[l]?.name ?? ""} />
+          </Field>
+          <Field label={`Описание, ${l.toUpperCase()}`}>
+            <textarea
+              className={`${inputCls} min-h-[46px]`}
+              name={`description_${l}`}
+              defaultValue={p?.i18n[l]?.description ?? ""}
+            />
+          </Field>
+          <div className="md:col-span-2">
+            <Field label={`Характеристики, ${l.toUpperCase()}`} hint="По одной на строку: Название: значение">
+              <textarea
+                className={`${inputCls} min-h-24 font-mono text-sm`}
+                name={`specs_${l}`}
+                defaultValue={specsText(p?.i18n[l]?.specs)}
+              />
+            </Field>
+          </div>
+        </fieldset>
+      ))}
       <div className="flex items-center gap-4 md:col-span-2">
         <SubmitButton>{p ? "Сохранить" : "Добавить товар"}</SubmitButton>
         <button type="button" className="text-ink-soft text-sm" onClick={onDone}>
@@ -81,7 +116,7 @@ function ProductForm({ p, onDone }: { p?: Product; onDone: () => void }) {
   );
 }
 
-export function ProductsManager({ products }: { products: Product[] }) {
+export function ProductsManager({ products }: { products: AdminProduct[] }) {
   const [editing, setEditing] = useState<number | "new" | null>(null);
   const close = () => setEditing(null);
   return (
@@ -114,6 +149,7 @@ export function ProductsManager({ products }: { products: Product[] }) {
                 <span className="font-medium">{p.name}</span>
                 <Badge tone="muted">{CATEGORY_LABEL[p.category]}</Badge>
                 {!p.inStock && <Badge tone="gold">Под заказ</Badge>}
+                {!p.i18n.uz && <Badge tone="danger">Нет перевода UZ</Badge>}
               </div>
               <span className="tabular font-semibold md:text-right">{formatUzs(p.priceUzs)}</span>
               <div className="flex items-center gap-5 md:justify-end">

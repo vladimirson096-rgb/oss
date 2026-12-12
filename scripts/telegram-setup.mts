@@ -30,12 +30,33 @@ await call("setWebhook", {
   allowed_updates: ["message"],
   drop_pending_updates: true,
 });
-await call("setMyCommands", {
-  commands: [
-    { command: "start", description: "Открыть каталог" },
-    { command: "chatid", description: "Показать ID чата" },
-  ],
-});
+// Telegram shows the commands and descriptions in the user's app language; Russian is the default.
+const TEXTS = {
+  ru: {
+    start: "Открыть каталог",
+    chatid: "Показать ID чата",
+    short: "Импланты Osstem и оборудование со склада в Ташкенте. Цены в сумах.",
+  },
+  uz: {
+    start: "Katalogni ochish",
+    chatid: "Chat ID sini koʻrsatish",
+    short: "Osstem implantlari va uskunalari Toshkentdagi ombordan. Narxlar soʻmda.",
+  },
+};
+for (const [lang, t] of Object.entries(TEXTS)) {
+  const language_code = lang === "ru" ? undefined : lang;
+  await call("setMyCommands", {
+    commands: [
+      { command: "start", description: t.start },
+      { command: "chatid", description: t.chatid },
+    ],
+    ...(language_code ? { language_code } : {}),
+  });
+  await call("setMyShortDescription", {
+    short_description: t.short,
+    ...(language_code ? { language_code } : {}),
+  });
+}
 await call("setChatMenuButton", {
   menu_button: { type: "web_app", text: "Каталог", web_app: { url: `${site}/tg` } },
 });

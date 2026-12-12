@@ -66,6 +66,29 @@
   background: var(--tg-primary);
 }
 
+/* RU / UZ / EN in the catalog header: a small cousin of the category track. */
+.tg-app .lang-seg {
+  display: flex;
+  background: var(--tg-seg-track);
+  border-radius: 9999px;
+  padding: 2px;
+}
+.tg-app .lang-seg button {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--tg-muted-foreground);
+}
+.tg-app .lang-seg button[aria-pressed="true"] {
+  background: var(--tg-card);
+  color: var(--tg-foreground);
+  box-shadow: 0 1px 2px rgb(14 17 22 / 0.08);
+}
+
 .tg-app .group {
   background: var(--tg-card);
   border: 1px solid var(--tg-border);

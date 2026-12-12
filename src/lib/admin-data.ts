@@ -3,6 +3,8 @@ import { and, asc, count, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm
 import { requireAdmin } from "@/lib/auth";
 import { getSiteContent, toProduct } from "@/lib/data";
 import { db, schema } from "@/lib/db/client";
+import type { Lang } from "@/i18n/config";
+import type { Product, ProductI18n } from "@/lib/types";
 
 export async function loadDashboard() {
   await requireAdmin();
@@ -26,25 +28,28 @@ export async function loadDashboard() {
   };
 }
 
-export async function loadContent() {
+export async function loadContent(lang: Lang) {
   await requireAdmin();
-  return getSiteContent();
+  return getSiteContent(lang);
 }
 
-export async function loadProducts() {
+export type AdminProduct = Product & { i18n: ProductI18n };
+
+export async function loadProducts(): Promise<AdminProduct[]> {
   await requireAdmin();
   const rows = await db()
     .select()
     .from(schema.products)
     .orderBy(asc(schema.products.category), asc(schema.products.sort), asc(schema.products.id));
-  return rows.map(toProduct);
+  return rows.map((r) => ({ ...toProduct(r), i18n: r.i18n ?? {} }));
 }
 
 export type KbFilter = "all" | "unverified" | "ai" | "faq";
 
-export async function loadKb(filter: KbFilter, q: string) {
+export async function loadKb(filter: KbFilter, q: string, lang: Lang | "all" = "all") {
   await requireAdmin();
   const conds: SQL[] = [];
+  if (lang !== "all") conds.push(eq(schema.kbEntries.locale, lang));
   if (filter === "unverified") conds.push(eq(schema.kbEntries.status, "unverified"));
   if (filter === "ai") conds.push(eq(schema.kbEntries.source, "ai"));
   if (filter === "faq") conds.push(eq(schema.kbEntries.showInFaq, true));

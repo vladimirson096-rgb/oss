@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { formatUzPhone, isValidUzPhone } from "@/lib/format";
 import { SELECT_PRODUCT_EVENT } from "@/lib/events";
+import { useDict, useLang } from "@/i18n/client";
 
 type Option = { slug: string; name: string };
 type Status = "idle" | "sending" | "sent" | "error";
@@ -33,6 +34,8 @@ export function LeadForm({
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [phoneTouched, setPhoneTouched] = useState(false);
+  const t = useDict();
+  const lang = useLang();
 
   useEffect(() => {
     const onSelect = (e: Event) => setProduct((e as CustomEvent<string>).detail);
@@ -46,7 +49,7 @@ export function LeadForm({
     e.preventDefault();
     setPhoneTouched(true);
     if (!name.trim() || !isValidUzPhone(phone)) {
-      setError("Укажите имя и номер в формате +998 (90) 123-45-67.");
+      setError(t.lead.invalid);
       return;
     }
     setStatus("sending");
@@ -55,11 +58,11 @@ export function LeadForm({
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, message, product: product || null, channel, initData }),
+        body: JSON.stringify({ name, phone, message, product: product || null, channel, initData, lang }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error ?? "Сервер не принял заявку.");
+        throw new Error(data?.error ?? t.lead.rejected);
       }
       setStatus("sent");
       onSent?.();
@@ -67,8 +70,8 @@ export function LeadForm({
       setStatus("error");
       setError(
         err instanceof Error
-          ? `${err.message} Позвоните нам или попробуйте ещё раз.`
-          : "Заявка не отправлена. Позвоните нам или попробуйте ещё раз.",
+          ? `${err.message} ${t.lead.callOrRetry}`
+          : `${t.lead.notSent} ${t.lead.callOrRetry}`,
       );
     }
   }
@@ -88,9 +91,11 @@ export function LeadForm({
           animate={{ opacity: 1, y: 0 }}
           className="py-10"
         >
-          <p className="font-display text-2xl">Заявка отправлена</p>
+          <p className="font-display text-2xl">{t.lead.sent}</p>
           <p className="mt-3 max-w-[44ch] opacity-75">
-            Менеджер перезвонит на {formatUzPhone(phone)} в течение часа в рабочее время.
+            {t.lead.callback[0]}
+            <span className="tabular whitespace-nowrap">{formatUzPhone(phone)}</span>
+            {t.lead.callback[1]}
           </p>
           <button
             type="button"
@@ -100,7 +105,7 @@ export function LeadForm({
               setMessage("");
             }}
           >
-            Отправить ещё одну заявку
+            {t.lead.another}
           </button>
         </motion.div>
       ) : (
@@ -114,7 +119,7 @@ export function LeadForm({
           aria-describedby={error ? "lead-error" : undefined}
         >
           <label className="grid gap-1.5">
-            <span className="text-sm opacity-75">Имя или название клиники</span>
+            <span className="text-sm opacity-75">{t.lead.name}</span>
             <input
               className={field}
               name="name"
@@ -126,7 +131,7 @@ export function LeadForm({
             />
           </label>
           <label className="grid gap-1.5">
-            <span className="text-sm opacity-75">Телефон</span>
+            <span className="text-sm opacity-75">{t.lead.phone}</span>
             <input
               className={`${field} tabular ${phoneInvalid ? "!border-danger" : ""}`}
               name="phone"
@@ -140,19 +145,17 @@ export function LeadForm({
               onChange={(e) => setPhone(formatUzPhone(e.target.value))}
               onBlur={() => setPhoneTouched(true)}
             />
-            {phoneInvalid && (
-              <span className="text-danger text-sm">Номер должен содержать код оператора и 7 цифр.</span>
-            )}
+            {phoneInvalid && <span className="text-danger text-sm">{t.lead.phoneHint}</span>}
           </label>
           <label className="grid gap-1.5">
-            <span className="text-sm opacity-75">Товар</span>
+            <span className="text-sm opacity-75">{t.lead.product}</span>
             <select
               className={field}
               name="product"
               value={product}
               onChange={(e) => setProduct(e.target.value)}
             >
-              <option value="">Не выбран</option>
+              <option value="">{t.lead.noProduct}</option>
               {products.map((p) => (
                 <option key={p.slug} value={p.slug}>
                   {p.name}
@@ -161,12 +164,12 @@ export function LeadForm({
             </select>
           </label>
           <label className="grid gap-1.5">
-            <span className="text-sm opacity-75">Комментарий</span>
+            <span className="text-sm opacity-75">{t.lead.comment}</span>
             <textarea
               className={`${field} min-h-28 resize-y`}
               name="message"
               maxLength={1000}
-              placeholder="Количество, размеры, сроки"
+              placeholder={t.lead.commentPlaceholder}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />
@@ -185,7 +188,7 @@ export function LeadForm({
                 : "press bg-brand hover:bg-brand-deep h-13 text-white rounded-full px-8 font-semibold transition-colors disabled:opacity-60 md:justify-self-start"
             }
           >
-            {status === "sending" ? "Отправляем…" : "Отправить заявку"}
+            {status === "sending" ? t.lead.sending : t.lead.submit}
           </button>
         </motion.form>
       )}

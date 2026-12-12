@@ -17,7 +17,7 @@ test("content edits are published to the site", async ({ page }) => {
   await page.getByLabel("Заголовок", { exact: true }).fill("Osstem Implant для клиник Узбекистана");
   await page.getByLabel("Телефон").fill("+998 (71) 200-60-60");
   await page.getByRole("button", { name: "Сохранить и опубликовать" }).click();
-  await expect(page.getByText("Контент сохранён и опубликован.")).toBeVisible();
+  await expect(page.getByText("Контент (RU) сохранён и опубликован.")).toBeVisible();
 
   await gotoReady(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Osstem Implant для клиник Узбекистана");
@@ -37,11 +37,11 @@ test("product create, price with spaces, delete", async ({ page }) => {
   await gotoReady(page, "/admin/products");
   await page.getByRole("button", { name: "Добавить товар" }).first().click();
   const form = page.locator("form", { has: page.getByRole("button", { name: "Добавить товар" }) }).last();
-  await form.getByLabel("Название", { exact: true }).fill("Пьезохирургический аппарат DP-Piezo");
+  await form.getByLabel("Название, RU", { exact: true }).fill("Пьезохирургический аппарат DP-Piezo");
   await form.getByLabel("Slug").fill("piezo-dp");
   await form.getByLabel("Категория").selectOption("equipment");
   await form.getByLabel("Цена, сум").fill("27 000 000");
-  await form.getByLabel("Характеристики").fill("Мощность: 40 Вт\nНасадки: 6 шт.");
+  await form.getByLabel("Характеристики, RU").fill("Мощность: 40 Вт\nНасадки: 6 шт.");
   await form.getByRole("button", { name: "Добавить товар" }).click();
   await expect(page.getByText("Пьезохирургический аппарат DP-Piezo")).toBeVisible();
 

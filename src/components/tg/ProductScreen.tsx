@@ -1,6 +1,7 @@
 "use client";
 
-import { CATEGORY_LABEL, type Product } from "@/lib/types";
+import { spec, type Product } from "@/lib/types";
+import { useDict } from "@/i18n/client";
 import { IconBack } from "./icons";
 import { collarColor, familyOf, lengthsOf } from "./model";
 import { Collar, Price, Stock } from "./Price";
@@ -26,9 +27,10 @@ export function ProductScreen({
   onOrder,
   showBack,
 }: Props) {
+  const t = useDict();
   const lengths = lengthsOf(p);
   const subtitle =
-    [p.specs["Поверхность"]?.split(",")[0], p.specs["Материал"]].filter(Boolean).join(", ") || p.brand;
+    [spec(p, "surface")?.split(",")[0], spec(p, "material")].filter(Boolean).join(", ") || p.brand;
 
   return (
     <div className="pb-28">
@@ -38,13 +40,13 @@ export function ProductScreen({
             type="button"
             onClick={onBack}
             className="flex h-12 w-12 items-center justify-center"
-            aria-label="Назад"
+            aria-label={t.tg.back}
           >
             <IconBack />
           </button>
         )}
         <span className={`muted text-[13px] ${showBack ? "" : "pl-2"}`}>
-          {CATEGORY_LABEL[p.category]}
+          {t.catalog.categories[p.category]}
           {p.category === "implant" ? ` · ${familyOf(p)}` : ""}
         </span>
       </header>
@@ -65,7 +67,7 @@ export function ProductScreen({
         </div>
         <div className="mt-5 flex items-baseline">
           <Price value={p.priceUzs} className="[&_.price]:text-[28px]" />
-          <span className="muted ml-2 text-[13px]">за штуку</span>
+          <span className="muted ml-2 text-[13px]">{t.tg.perUnit}</span>
         </div>
         <div className="mt-2">
           <Stock inStock={p.inStock} />
@@ -74,7 +76,7 @@ export function ProductScreen({
 
       {family.length > 1 && (
         <section className="px-4">
-          <h2 className="group-title px-1 pb-2">Диаметр</h2>
+          <h2 className="group-title px-1 pb-2">{t.tg.diameter}</h2>
           <div
             className="group grid"
             style={{ gridTemplateColumns: `repeat(${family.length}, minmax(0, 1fr))` }}
@@ -86,7 +88,7 @@ export function ProductScreen({
                   key={f.id}
                   type="button"
                   aria-pressed={active}
-                  aria-label={`Диаметр ${f.diameterMm?.toFixed(1)} мм`}
+                  aria-label={t.tg.diameterLabel(f.diameterMm?.toFixed(1) ?? "")}
                   onClick={() => onSwitch(f)}
                   className="opt opt-diameter flex-col gap-1 py-2"
                   style={{ minHeight: 56 }}
@@ -102,7 +104,7 @@ export function ProductScreen({
 
       {lengths.length > 1 && (
         <section className="px-4 pt-5">
-          <h2 className="group-title px-1 pb-2">Длина, мм</h2>
+          <h2 className="group-title px-1 pb-2">{t.tg.lengthMm}</h2>
           <div
             className="group grid"
             style={{ gridTemplateColumns: `repeat(${lengths.length}, minmax(0, 1fr))` }}
@@ -130,7 +132,7 @@ export function ProductScreen({
 
       {Object.keys(p.specs).length > 0 && (
         <section className="px-4 pt-5">
-          <h2 className="group-title px-1 pb-2">Характеристики</h2>
+          <h2 className="group-title px-1 pb-2">{t.tg.specs}</h2>
           <dl className="group">
             {Object.entries(p.specs).map(([k, v]) => (
               <div key={k} className="row justify-between">
@@ -144,7 +146,7 @@ export function ProductScreen({
 
       <nav className="bottom-bar">
         <button type="button" className="btn-primary" onClick={onOrder}>
-          Заказать
+          {t.tg.order}
         </button>
       </nav>
     </div>

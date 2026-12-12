@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { DUR, EASE, STAGGER, gsap, useGSAP } from "@/lib/motion";
+import { useDict } from "@/i18n/client";
 import { ImplantScene, IMPLANT_TRAVEL } from "./ImplantScene";
 
 const TORQUE_MAX = 35;
@@ -11,6 +12,7 @@ type Props = { note: string };
 
 export function ImplantStory({ note }: Props) {
   const root = useRef<HTMLElement>(null);
+  const t = useDict();
 
   useGSAP(
     () => {
@@ -98,27 +100,26 @@ export function ImplantStory({ note }: Props) {
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-20 pb-8 md:sticky md:top-0 md:h-svh md:grid-cols-2 md:gap-10 md:px-8 md:pt-16">
         <div className="max-w-[560px]">
           <p data-intro className="t-eyebrow">
-            Технология
+            {t.tech.eyebrow}
           </p>
           <h2 id="tech-title" data-intro className="t-h2 mt-3 text-balance">
-            Как имплант встаёт в кость
+            {t.tech.title}
           </h2>
           <p data-intro className="t-lead text-ink-soft mt-6 max-w-[46ch]">
-            Прокрутите страницу: имплант вкручивается в челюстную кость, а шкала показывает торк установки.
-            Резьба держит имплант в кости уже в момент установки, это называется первичной стабильностью.
+            {t.tech.lead}
           </p>
           <dl data-intro className="border-ink/10 mt-9 grid max-w-[460px] grid-cols-3 border-t pt-6">
             <div>
-              <dt className="text-ink-soft text-sm">Диаметр</dt>
-              <dd className="font-display tabular mt-1 text-2xl font-extrabold">4.0 мм</dd>
+              <dt className="text-ink-soft text-sm">{t.tech.diameter}</dt>
+              <dd className="font-display tabular mt-1 text-2xl font-extrabold">4.0 {t.tech.mm}</dd>
             </div>
             <div>
-              <dt className="text-ink-soft text-sm">Длина</dt>
-              <dd className="font-display tabular mt-1 text-2xl font-extrabold">10 мм</dd>
+              <dt className="text-ink-soft text-sm">{t.tech.length}</dt>
+              <dd className="font-display tabular mt-1 text-2xl font-extrabold">10 {t.tech.mm}</dd>
             </div>
             <div>
-              <dt className="text-ink-soft text-sm">Торк</dt>
-              <dd className="font-display tabular mt-1 text-2xl font-extrabold">35 Н·см</dd>
+              <dt className="text-ink-soft text-sm">{t.tech.torque}</dt>
+              <dd className="font-display tabular mt-1 text-2xl font-extrabold">35 {t.tech.ncm}</dd>
             </div>
           </dl>
         </div>
@@ -127,7 +128,7 @@ export function ImplantStory({ note }: Props) {
           <ImplantScene />
           <figure
             className="bg-paper/85 absolute top-4 left-0 flex items-center gap-3 rounded-[var(--radius-m)] px-3 py-2 backdrop-blur md:top-10 md:-left-6"
-            aria-label="Торк установки"
+            aria-label={t.tech.torqueLabel}
           >
             <svg viewBox="0 0 120 70" className="h-11 w-[76px]" aria-hidden>
               <path
@@ -151,9 +152,9 @@ export function ImplantStory({ note }: Props) {
             <figcaption className="leading-tight">
               <span className="tabular font-display text-ink block text-2xl font-extrabold">
                 <span data-torque-value>0</span>
-                <span className="text-titanium ml-1 text-sm font-normal">Н·см</span>
+                <span className="text-titanium ml-1 text-sm font-normal">{t.tech.ncm}</span>
               </span>
-              <span className="text-ink-soft text-xs">торк установки</span>
+              <span className="text-ink-soft text-xs">{t.tech.torqueCaption}</span>
             </figcaption>
           </figure>
           <p className="text-ink-soft absolute bottom-2 left-0 text-xs md:text-sm">{note}</p>

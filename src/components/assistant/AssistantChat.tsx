@@ -3,15 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { AssistantSource } from "@/lib/types";
+import { useDict, useLang } from "@/i18n/client";
 
 export type ChatMsg = { id: string; role: "user" | "assistant"; text: string; source?: AssistantSource };
-
-const SUGGESTIONS = [
-  "Сколько стоит имплант 4.0?",
-  "Есть ли доставка в Самарканд?",
-  "Какая гарантия на импланты?",
-  "Чем отличается автоклав класса B?",
-];
 
 const STORAGE_KEY = "dp-assistant";
 
@@ -19,9 +13,9 @@ function uid() {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 }
 
-function loadState(): { sessionId: string; messages: ChatMsg[] } {
+function loadState(key: string): { sessionId: string; messages: ChatMsg[] } {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(key);
     if (raw) return JSON.parse(raw);
   } catch {
     // storage unavailable: start fresh
@@ -29,9 +23,9 @@ function loadState(): { sessionId: string; messages: ChatMsg[] } {
   return { sessionId: uid(), messages: [] };
 }
 
-function saveState(state: { sessionId: string; messages: ChatMsg[] }) {
+function saveState(key: string, state: { sessionId: string; messages: ChatMsg[] }) {
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.sessionStorage.setItem(key, JSON.stringify(state));
   } catch {
     // ignore
   }
@@ -59,18 +53,23 @@ export function AssistantChat({
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const t = useDict();
+  const lang = useLang();
+  // One conversation per language: switching language starts a clean chat.
+  const storageKey = `${STORAGE_KEY}-${lang}`;
+  const SUGGESTIONS = t.assistant.suggestions;
 
   useEffect(() => {
-    const s = loadState();
+    const s = loadState(storageKey);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from sessionStorage once on mount
     setSessionId(s.sessionId);
     setMessages(s.messages);
-  }, []);
+  }, [storageKey]);
 
   useEffect(() => {
-    if (sessionId) saveState({ sessionId, messages });
+    if (sessionId) saveState(storageKey, { sessionId, messages });
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, sessionId, busy]);
+  }, [messages, sessionId, busy, storageKey]);
 
   useEffect(() => {
     if (autoFocus) inputRef.current?.focus();
@@ -87,17 +86,17 @@ export function AssistantChat({
       const res = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, message: q, channel, initData }),
+        body: JSON.stringify({ sessionId, message: q, channel, initData, lang }),
       });
       const data = (await res.json().catch(() => null)) as {
         answer?: string;
         source?: AssistantSource;
         error?: string;
       } | null;
-      if (!res.ok || !data?.answer) throw new Error(data?.error ?? "Ассистент не ответил.");
+      if (!res.ok || !data?.answer) throw new Error(data?.error ?? t.assistant.noAnswer);
       setMessages((m) => [...m, { id: uid(), role: "assistant", text: data.answer!, source: data.source }]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Ассистент не ответил.");
+      setError(e instanceof Error ? e.message : t.assistant.noAnswer);
     } finally {
       setBusy(false);
     }
@@ -118,9 +117,7 @@ export function AssistantChat({
       <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-4" aria-live="polite">
         {messages.length === 0 && (
           <div className="pt-2">
-            <p className="text-[15px] opacity-80">
-              Отвечаю на вопросы о каталоге, ценах, доставке и гарантии. Выберите вопрос или напишите свой.
-            </p>
+            <p className="text-[15px] opacity-80">{t.assistant.intro}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {SUGGESTIONS.map((s) => (
                 <li key={s}>
@@ -158,16 +155,14 @@ export function AssistantChat({
                 >
                   {m.text}
                   {m.role === "assistant" && m.source === "ai" && (
-                    <span className="text-titanium mt-1.5 block text-xs">
-                      Ответ сгенерирован AI. Цены и наличие подтвердит менеджер.
-                    </span>
+                    <span className="text-titanium mt-1.5 block text-xs">{t.assistant.aiNote}</span>
                   )}
                 </div>
               </motion.li>
             ))}
           </AnimatePresence>
           {busy && (
-            <li className="flex justify-start" aria-label="Ассистент печатает">
+            <li className="flex justify-start" aria-label={t.assistant.typing}>
               <div className="bg-paper-deep flex gap-1.5 rounded-[18px] rounded-bl-[6px] px-4 py-3.5">
                 {[0, 1, 2].map((i) => (
                   <motion.span
@@ -183,7 +178,7 @@ export function AssistantChat({
         </ul>
         {error && (
           <p role="alert" className="text-danger mt-3 text-sm">
-            {error} Попробуйте ещё раз или позвоните менеджеру.
+            {error} {t.assistant.retryOrCall}
           </p>
         )}
       </div>
@@ -196,7 +191,7 @@ export function AssistantChat({
         }}
       >
         <label className="sr-only" htmlFor="assistant-input">
-          Ваш вопрос
+          {t.assistant.yourQuestion}
         </label>
         <textarea
           ref={inputRef}
@@ -211,14 +206,14 @@ export function AssistantChat({
               void ask(input);
             }
           }}
-          placeholder="Напишите вопрос"
+          placeholder={t.assistant.placeholder}
           className="bg-paper border-ink/15 focus:border-cobalt max-h-32 min-h-11 flex-1 resize-none rounded-[14px] border px-3.5 py-2.5 text-[16px] outline-none"
         />
         <button
           type="submit"
           disabled={busy || input.trim().length < 2}
           className="bg-brand flex h-11 w-11 text-white shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-40"
-          aria-label="Отправить вопрос"
+          aria-label={t.assistant.send}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
             <path

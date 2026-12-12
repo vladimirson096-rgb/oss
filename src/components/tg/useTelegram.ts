@@ -20,7 +20,7 @@ type BackButton = {
 export type WebApp = {
   initData: string;
   initDataUnsafe?: {
-    user?: { first_name?: string; last_name?: string; username?: string };
+    user?: { first_name?: string; last_name?: string; username?: string; language_code?: string };
     start_param?: string;
   };
   BackButton?: BackButton;

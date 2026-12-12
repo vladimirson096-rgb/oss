@@ -5,6 +5,8 @@ import { formatDateTime } from "@/lib/dates";
 import { formatUzPhone, formatUzs } from "@/lib/format";
 import { escapeHtml, tgApi } from "@/lib/telegram";
 
+const LANG_NAME_RU: Record<string, string> = { ru: "русский", uz: "узбекский" };
+
 export async function notifyLead(leadId: number): Promise<boolean> {
   const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID;
   if (!chatId || !process.env.TELEGRAM_BOT_TOKEN) return false;
@@ -24,6 +26,7 @@ export async function notifyLead(leadId: number): Promise<boolean> {
     product ? `Товар: ${escapeHtml(product.name)}, ${formatUzs(Number(product.priceUzs))}` : null,
     lead.message ? `Комментарий: ${escapeHtml(lead.message)}` : null,
     lead.telegramUser ? `Telegram: ${escapeHtml(lead.telegramUser)}` : null,
+    lead.locale !== "ru" ? `Язык клиента: ${LANG_NAME_RU[lead.locale] ?? lead.locale}` : null,
     formatDateTime(lead.createdAt),
   ].filter(Boolean);
 

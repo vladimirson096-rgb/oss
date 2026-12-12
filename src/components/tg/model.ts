@@ -1,4 +1,4 @@
-import type { Product } from "@/lib/types";
+import { spec, type Product } from "@/lib/types";
 
 /** Diameter colours from the Sleek design (anodized collar). */
 export function collarColor(d: number | null): string {
@@ -17,18 +17,10 @@ export function familyOf(p: Product): string {
   );
 }
 
-/** "7, 8.5, 10 мм" -> ["7", "8.5", "10"]. */
+/** "7, 8.5, 10 мм" -> ["7", "8.5", "10"]. Works for any language of the spec key. */
 export function lengthsOf(p: Product): string[] {
-  const raw = p.specs["Длины"] ?? p.specs["Длина"] ?? "";
+  const raw = spec(p, "lengths") ?? "";
   return raw.match(/\d+(?:[.,]\d+)?/g)?.map((v) => v.replace(",", ".")) ?? [];
-}
-
-export function positionsLabel(n: number): string {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return `${n} позиция`;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} позиции`;
-  return `${n} позиций`;
 }
 
 export function groupByFamily(items: Product[]): { family: string; items: Product[] }[] {

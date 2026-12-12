@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Loading, PageHead } from "@/components/admin/PageHead";
 import { loadKb, type KbFilter } from "@/lib/admin-data";
+import { LangTabs } from "@/components/admin/LangTabs";
+import { isLang } from "@/i18n/config";
 import { KbEditor } from "./KbEditor";
 import { KbRow } from "./KbRow";
 
@@ -17,7 +19,7 @@ export default function KbPage({ searchParams }: PageProps<"/admin/kb">) {
     <>
       <PageHead
         title="База знаний"
-        text="Ассистент сначала ищет ответ здесь. Если похожего вопроса нет, отвечает AI и добавляет запись со статусом «ждёт проверки»."
+        text="Ассистент сначала ищет ответ здесь, среди записей на языке вопроса. Если похожего вопроса нет, отвечает AI и добавляет запись со статусом «ждёт проверки». FAQ на каждой версии сайта собирается из записей своего языка."
       />
       <KbEditor />
       <Suspense fallback={<Loading />}>
@@ -31,15 +33,19 @@ async function KbList({ searchParams }: { searchParams: PageProps<"/admin/kb">["
   const sp = await searchParams;
   const filter = (FILTERS.some((f) => f.value === sp.filter) ? sp.filter : "all") as KbFilter;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : "";
-  const rows = await loadKb(filter, q);
+  const lang = isLang(sp.lang) ? sp.lang : "all";
+  const rows = await loadKb(filter, q, lang);
   return (
     <>
-      <div className="mt-10 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-10">
+        <LangTabs base="/admin/kb" current={lang} withAll params={{ filter, ...(q ? { q } : {}) }} />
+      </div>
+      <div className="mt-4 mb-6 flex flex-wrap items-center justify-between gap-4">
         <nav className="flex flex-wrap gap-2" aria-label="Фильтр базы знаний">
           {FILTERS.map((f) => (
             <Link
               key={f.value}
-              href={`/admin/kb?${new URLSearchParams({ filter: f.value, ...(q ? { q } : {}) })}`}
+              href={`/admin/kb?${new URLSearchParams({ filter: f.value, lang, ...(q ? { q } : {}) })}`}
               aria-current={filter === f.value ? "page" : undefined}
               className={`rounded-full px-4 py-1.5 text-sm ${filter === f.value ? "bg-ink text-paper" : "bg-ink/6 text-ink-soft hover:text-ink"}`}
             >
@@ -49,6 +55,7 @@ async function KbList({ searchParams }: { searchParams: PageProps<"/admin/kb">["
         </nav>
         <form className="flex gap-2" role="search">
           <input type="hidden" name="filter" value={filter} />
+          <input type="hidden" name="lang" value={lang} />
           <label htmlFor="kb-q" className="sr-only">
             Поиск
           </label>
@@ -76,6 +83,7 @@ async function KbList({ searchParams }: { searchParams: PageProps<"/admin/kb">["
                 status: r.status,
                 showInFaq: r.showInFaq,
                 hits: r.hits,
+                locale: r.locale,
               }}
             />
           ))}

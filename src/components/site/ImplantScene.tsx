@@ -1,3 +1,7 @@
+"use client";
+
+import { useDict } from "@/i18n/client";
+
 /**
  * Cross-section: gum, cortical and cancellous bone, Ø4.0 × 10 mm implant with a gold
  * anodized abutment. Element ids are animated by Hero.tsx.
@@ -55,9 +59,10 @@ function Trabeculae() {
 }
 
 export function ImplantScene() {
+  const t = useDict();
   return (
     <svg viewBox="0 0 420 680" className="h-full w-full" role="img" aria-labelledby="implant-scene-title">
-      <title id="implant-scene-title">Дентальный имплант диаметром 4 мм вкручивается в челюстную кость</title>
+      <title id="implant-scene-title">{t.tech.sceneTitle}</title>
       <defs>
         <linearGradient id="ti-body" x1="0" x2="1">
           <stop offset="0" stopColor="#6f7c85" />
@@ -128,7 +133,7 @@ export function ImplantScene() {
         <line x1="142" y1="400" x2="158" y2="400" stroke="var(--color-ink)" strokeWidth="1" />
         <line x1="142" y1="582" x2="158" y2="582" stroke="var(--color-ink)" strokeWidth="1" />
         <text x="136" y="496" textAnchor="end">
-          10 мм
+          10 {t.tech.mm}
         </text>
       </g>
     </svg>

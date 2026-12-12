@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useDict } from "@/i18n/client";
 import { LineReveal } from "./LineReveal";
 
 type Props = { title: string; lead: string };
@@ -13,6 +14,7 @@ export function VideoHero({ title, lead }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
   const [playing, setPlaying] = useState(false);
+  const t = useDict();
 
   // Muted autoplay; with reduced motion the poster stays until the visitor presses play.
   useEffect(() => {
@@ -68,7 +70,7 @@ export function VideoHero({ title, lead }: Props) {
           transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
         >
           <span className="bg-brand h-2 w-2 rounded-full" aria-hidden />
-          Представительство в Ташкенте
+          {t.hero.badge}
         </motion.p>
         <LineReveal
           as="h1"
@@ -97,20 +99,20 @@ export function VideoHero({ title, lead }: Props) {
             href="#catalog"
             className="press bg-brand hover:bg-brand-deep inline-flex h-13 items-center rounded-full px-7 font-semibold transition-colors"
           >
-            Открыть каталог
+            {t.hero.openCatalog}
           </a>
           <a
             href="#contact"
             className="press inline-flex h-13 items-center rounded-full border border-white/40 px-7 font-medium transition-colors hover:border-white hover:bg-white/10"
           >
-            Запросить счёт
+            {t.hero.requestQuote}
           </a>
           <button
             type="button"
             onClick={toggle}
             data-testid="hero-video-toggle"
             className="ml-1 inline-flex h-13 items-center gap-2 rounded-full px-4 text-sm text-white/80 transition-colors hover:text-white"
-            aria-label={playing ? "Остановить видео" : "Запустить видео"}
+            aria-label={playing ? t.hero.stopVideo : t.hero.playVideo}
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40">
               {playing ? (
@@ -124,7 +126,7 @@ export function VideoHero({ title, lead }: Props) {
                 </svg>
               )}
             </span>
-            <span className="hidden sm:inline">{playing ? "Пауза" : "Смотреть ролик"}</span>
+            <span className="hidden sm:inline">{playing ? t.hero.pause : t.hero.watch}</span>
           </button>
         </motion.div>
       </div>
